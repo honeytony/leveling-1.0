@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Leveling — Ночной кадр</title>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#261a47"/>
+      <stop offset="1" stop-color="#0c0b16"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#ddc5ff"/>
+      <stop offset=".55" stop-color="#a57aff"/>
+      <stop offset="1" stop-color="#7637fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#night)"/>
+  <path fill="url(#ink)" d="M5 17 26 24 32 14 38 24 59 17 49 34 32 43 15 34Z"/>
+  <path fill="#100c21" d="M14 24 32 30 50 24 44 31 32 38 20 31Z"/>
+  <path fill="#fff" d="M32 9 38 25 32 37 26 25Z"/>
+  <path fill="url(#ink)" d="M10 36 32 47 54 36 51 44 32 54 13 44Z"/>
+</svg>
