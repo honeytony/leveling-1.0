@@ -28,6 +28,14 @@
     <link rel="apple-touch-icon" href="./icon-180.png">
     <meta name="theme-color" content="#101016">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <style>
+      [data-testid="reader-page"], [data-testid="reader-page"] * {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+    </style>
     <script>
     if ('serviceWorker' in navigator) {
       const workers = navigator.serviceWorker;
@@ -58,6 +66,6 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="./bundle/static/js/web/index-1015d1f7d55625a0f012d50d7ccd12b1.js" defer></script>
+  <script src="./bundle/static/js/web/index-4a748681b68b9a6f959f9dca6fcdb1df.js" defer></script>
 </body>
 </html>
