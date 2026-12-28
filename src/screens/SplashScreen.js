@@ -11,7 +11,7 @@ export default function SplashScreen({ navigation }) {
   useEffect(() => {
     // Автоматический переход через 5 секунд
     const timeout = setTimeout(() => {
-      navigation.replace('ChapterList');
+      navigation.replace('Shelf');
     }, 1000);
 
     return () => clearTimeout(timeout);
@@ -19,7 +19,7 @@ export default function SplashScreen({ navigation }) {
 
   // Обработка окончания видео (если видео короче 5 секунд)
   const onVideoEnd = () => {
-    navigation.replace('ChapterList');
+    navigation.replace('Shelf');
   };
 
   return (

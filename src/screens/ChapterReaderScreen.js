@@ -3,6 +3,7 @@ import React,{useState,useEffect,useRef,useMemo} from 'react';
 import {View,Text,FlatList,TouchableOpacity,useWindowDimensions,ActivityIndicator} from 'react-native';
 import {Image} from 'expo-image';
 import {getChapterImages,getAllChapters} from '../utils/assetsMap';
+import {localPage} from '../services/storage';
 import {pageUri} from '../services/MangaService';
 import {useReadingProgress} from '../hooks/useReadingProgress';
 
@@ -13,7 +14,7 @@ function Page({page,height}){
   useEffect(()=>{
     let closed=false, url;
     const release=()=>{if(url?.startsWith('blob:')) URL.revokeObjectURL(url)};
-    pageUri(page).then(value=>{
+    (page.path.endsWith(".jpg")?Promise.resolve(localPage(page)):pageUri(page)).then(value=>{
       url=value;
       if(closed) release();
       else setUri(url);
@@ -30,9 +31,10 @@ function Page({page,height}){
 export default function ChapterReaderScreen({route,navigation}){
   const insets=useSafeAreaInsets();
   const [chapter,setChapter]=useState(route.params.chapter);
-  const {lastRead,ready,saveProgress,markChapterAsRead}=useReadingProgress();
+  const {lastRead,ready,saveProgress,markChapterAsRead}=useReadingProgress(route.params.bookId);
   const {width,height}=useWindowDimensions();
-  const pages=getChapterImages(chapter);
+  const catalog=route.params.catalog;
+  const pages=catalog?catalog[chapter]:getChapterImages(chapter);
   const layouts=useMemo(()=>{
     let offset=0;
     return pages.map((p,index)=>{
@@ -45,7 +47,8 @@ export default function ChapterReaderScreen({route,navigation}){
   const [percent,setPercent]=useState(0);
   const list=useRef(null);
   const restored=useRef(false);
-  const next=getAllChapters()[getAllChapters().indexOf(chapter)+1];
+  const chapters=catalog?Object.keys(catalog).map(Number):getAllChapters();
+  const next=chapters[chapters.indexOf(chapter)+1];
   const initial=useRef(null);
   if(!ready) return <View style={{flex:1,backgroundColor:'black'}}/>;
   if(initial.current===null) initial.current=lastRead.chapter===chapter?Math.min(lastRead.imageIndex,pages.length-1):0;
