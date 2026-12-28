@@ -39,7 +39,7 @@ export async function present(page){
 export async function localPage(page){
   const [bytes]=await transaction(['pages'],'readonly',s=>[s.get(page.path)]);
   if(bytes?.byteLength!==page.size) throw Error('Копия удалена');
-  return URL.createObjectURL(new Blob([bytes],{type:page.path.endsWith('.gif')?'image/gif':'image/webp'}));
+  return URL.createObjectURL(new Blob([bytes],{type:page.path.endsWith('.gif')?'image/gif':page.path.endsWith('.jpg')?'image/jpeg':'image/webp'}));
 }
 export async function savePage(page,url){
   const res=await fetch(url);

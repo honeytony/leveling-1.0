@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState, useCallback } from 'react';
 
-const STORAGE_KEY = '@reading_progress';
-const READ_CHAPTERS_KEY = '@read_chapters';
-
-export function useReadingProgress() {
+export function useReadingProgress(id) {
+  const suffix=id?'/'+id:'';
+  const STORAGE_KEY='@reading_progress'+suffix;
+  const READ_CHAPTERS_KEY='@read_chapters'+suffix;
   const [ready,setReady] = useState(false);
   const [lastRead, setLastRead] = useState({ chapter: 0, imageIndex: 0 });
   const [readChapters, setReadChapters] = useState([]);
@@ -24,7 +24,7 @@ export function useReadingProgress() {
     } catch (error) {
       console.error('Ошибка загрузки прогресса:', error);
     } finally { setReady(true); }
-  }, []);
+  }, [id]);
 
   // Загрузка при монтировании
   useEffect(() => {
@@ -39,7 +39,7 @@ export function useReadingProgress() {
     } catch (error) {
       console.error('Ошибка сохранения прогресса:', error);
     }
-  }, []);
+  }, [id]);
 
   const markChapterAsRead = useCallback(async (chapter) => {
     try {
@@ -51,7 +51,7 @@ export function useReadingProgress() {
     } catch (error) {
       console.error('Ошибка отметки главы:', error);
     }
-  }, [readChapters]);
+  }, [readChapters,id]);
 
   return {
     ready, lastRead,

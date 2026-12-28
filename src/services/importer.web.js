@@ -1,3 +1,4 @@
+import {validate} from './shelf';
 import {inventory,writeBatch} from './storage';
 import catalog from '../utils/chapters.json';
 import checks from '../utils/checks.json';
@@ -29,7 +30,7 @@ export async function importFile(progress){
   if(!file) return false;
   const bad=()=>{throw Error('Архив повреждён или не совпадает с версией Leveling.webtoon')};
   const decoder=new TextDecoder();
-  let offset=0;
+  let offset=0, legacy=false, manifestCRC;
   // Amortize file-provider round trips without loading the full archive.
   let block, start=0;
   async function ensure(length){
@@ -50,20 +51,25 @@ export async function importFile(progress){
       h.getUint16(26,true)!==name.length || h.getUint16(28,true)!==0 ||
       decoder.decode(new Uint8Array(block,offset-start+30,name.length))!==name) bad();
     const length=h.getUint32(18,true);
-    if(length!==h.getUint32(22,true) || (size===undefined?length>2000000:length!==size)) bad();
+    if(length!==h.getUint32(22,true) || (size===undefined?length>8000000:length!==size)) bad();
     offset+=prefix;
     if(size===undefined) await ensure(length);
     const bytes=block.slice(offset-start,offset-start+length);
     offset+=length;
-    if(bytes.byteLength!==length || checks[name]!==h.getUint32(14,true) ||
-      crc32(new Uint8Array(bytes))!==checks[name]) bad();
+    const crc=h.getUint32(14,true);
+    if(name==='manifest.json')manifestCRC=crc;
+    if(bytes.byteLength!==length || (legacy && checks[name]!==crc) || crc32(new Uint8Array(bytes))!==crc)bad();
+    if(!legacy && name.startsWith('chapters/') && parseInt(name.slice(-12,-4),16)!==crc)bad();
     return bytes;
   }
   const manifest=JSON.parse(decoder.decode(await read('manifest.json')));
-  if(manifest.format!=='webtoon'||manifest.version!==1) bad();
-  await read('chapters.json');
+  legacy=manifest.version===1;
+  if(legacy){
+    if(manifest.format!=='webtoon'||manifestCRC!==checks['manifest.json'])bad();
+    await read('chapters.json');
+  }else validate(manifest);
   const known=await inventory();
-  const pages=Object.values(catalog).flat();
+  const pages=legacy?Object.values(catalog).flat():manifest.pages;
   const need=pages.reduce((s,p)=>s+(known[p.path]===p.size?0:p.size),0);
   const quota=await navigator.storage?.estimate?.().catch(()=>null);
   if(quota && quota.quota-quota.usage<need+67108864)
@@ -83,5 +89,5 @@ export async function importFile(progress){
     if(i%32===0) progress(Math.floor(100*i/pages.length));
   }
   progress(100);
-  return true;
+  return legacy?true:manifest;
 }

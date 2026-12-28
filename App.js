@@ -1,3 +1,4 @@
+import {Shelf,Book} from './src/screens/Shelf';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import SplashScreen from './src/screens/SplashScreen'; // или AnimatedSplash
@@ -13,6 +14,8 @@ export default function App() {
         initialRouteName="Splash"
         screenOptions={{ headerShown: false, cardStyle:{backgroundColor:'#101016'} }}
       >
+        <Stack.Screen name="Shelf" component={Shelf} />
+        <Stack.Screen name="Book" component={Book} />
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen name="ChapterList" component={ChapterListScreen} />
         <Stack.Screen name="ChapterReader" component={ChapterReaderScreen} />
