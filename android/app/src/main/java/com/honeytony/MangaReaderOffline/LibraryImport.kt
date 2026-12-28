@@ -40,8 +40,8 @@ class LibraryImport(private val ctx: ReactApplicationContext) : ReactContextBase
         thread {
           try {
             val source = ctx.contentResolver.openInputStream(uri) ?: error("Файл недоступен")
-            ZipInputStream(source.buffered(131072)).use { readLibrary(it) }
-            promise.resolve(!cancelled)
+            val result = ZipInputStream(source.buffered(131072)).use { readLibrary(it) }
+            promise.resolve(if (cancelled) false else result)
           } catch (e: Exception) {
             promise.reject("IMPORT", e.message ?: "Не удалось прочитать архив", e)
           } finally {
@@ -87,22 +87,49 @@ class LibraryImport(private val ctx: ReactApplicationContext) : ReactContextBase
     }
   }
 
-  private fun readLibrary(zip: ZipInputStream) {
+  private fun readLibrary(zip: ZipInputStream): Any {
     val expected = JSONObject(checks)
-    val pages = org.json.JSONArray(catalog)
+    var legacy = false
     val buffer = ByteArray(65536)
     fun entry(name: String, size: Long = -1) {
       val e = zip.nextEntry ?: error("Неполный архив")
-      require(e.method == ZipEntry.STORED && e.name == name && e.crc == expected.getLong(name) &&
-        (if (size < 0) e.size in 1L..2000000L else e.size == size)) {
-          "Выберите оригинальный файл Leveling.webtoon"
+      require(e.method == ZipEntry.STORED && e.name == name && (!legacy || e.crc == expected.getLong(name)) &&
+        (if (size < 0) e.size in 1L..8000000L else e.size == size)) {
+          "Файл .webtoon повреждён или несовместим"
       }
+      if (!legacy && name.startsWith("chapters/")) require(e.crc == name.takeLast(12).take(8).toLong(16))
     }
     entry("manifest.json")
-    val manifest = JSONObject(zip.readBytes().toString(Charsets.UTF_8))
-    require(manifest.getInt("version") == 1 && manifest.getString("format") == "webtoon")
-    entry("chapters.json")
-    zip.closeEntry()
+    val text = zip.readBytes().toString(Charsets.UTF_8)
+    val manifest = JSONObject(text)
+    require(manifest.getString("format") == "webtoon")
+    legacy = manifest.getInt("version") == 1
+    val pages = if (legacy) {
+      require(java.util.zip.CRC32().apply { update(text.toByteArray()) }.value == expected.getLong("manifest.json"))
+      entry("chapters.json")
+      zip.closeEntry()
+      org.json.JSONArray(catalog)
+    } else {
+      require(manifest.getInt("version") == 2)
+      val id = manifest.getString("id")
+      require(id.matches(Regex("[a-z0-9_-]{1,120}")))
+      val list = manifest.getJSONArray("pages")
+      require(list.length() in 1..60000)
+      var chapter = -1
+      var ordinal = 0
+      for (i in 0 until list.length()) {
+        val p = list.getJSONObject(i)
+        val c = p.getInt("chapter")
+        require(c in 0..99999999 && c >= chapter)
+        if (chapter != c) { chapter = c; ordinal = 0 }
+        ordinal++
+        val path = p.getString("path")
+        val prefix = "$id/$chapter-$ordinal-"
+        require(path.startsWith(prefix) && path.removePrefix(prefix).matches(Regex("[0-9a-f]{8}[.]jpg")))
+        require(p.getLong("size") in 1L..16777216L && p.getInt("width") in 1..8192 && p.getInt("height") in 1..3000)
+      }
+      list
+    }
     var need = 0L
     for (i in 0 until pages.length()) {
       val p = pages.getJSONObject(i)
@@ -113,9 +140,9 @@ class LibraryImport(private val ctx: ReactApplicationContext) : ReactContextBase
       "Недостаточно места. Нужно ещё выделить " + (need / 1048576 + 65) + " МБ"
     }
     for (i in 0 until pages.length()) {
-      if (cancelled) return
+      if (cancelled) return false
       val page = pages.getJSONObject(i)
-      // Only bundled catalog paths ever become file names.
+      // V2 paths have been validated before any file is opened.
       val path = page.getString("path")
       val file = File(root,path)
       val size = page.getLong("size")
@@ -141,5 +168,6 @@ class LibraryImport(private val ctx: ReactApplicationContext) : ReactContextBase
           .emit("libraryProgress", (i+1)*100/pages.length())
       }
     }
+    return if (legacy) true else text
   }
 }

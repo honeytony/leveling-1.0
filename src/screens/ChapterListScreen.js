@@ -55,7 +55,7 @@ export default function ChapterListScreen({navigation}){
   const compact=height<660;
   const top=Math.max(12,insets.top);
   const toggle=()=>{d.setAddress(settings?null:d.base);d.setMessage('');setManage(false)};
-  const actionImport=<Action icon="down" title="Импортировать библиотеку" onPress={d.startImport}/>;
+  const actionImport=<Action icon="down" title="К импорту в библиотеке" onPress={()=>navigation.goBack()}/>;
   const feedback=<>
     {d.busy && <View style={s.notice}>
       <View style={s.line}>
@@ -74,7 +74,7 @@ export default function ChapterListScreen({navigation}){
       <LinearGradient colors={['#101016aa','transparent','#101016']} locations={[0,.43,.93]} style={StyleSheet.absoluteFill}/>
     </View>}
     <View style={[s.line,{paddingHorizontal:20,paddingTop:top}]}>
-      <Text style={s.brand}>Leveling</Text>
+      <Button onPress={()=>navigation.goBack()}><Text style={s.brand}>‹ Библиотека</Text></Button>
       <Button accessibilityLabel={settings?'Закрыть настройки':'Настройки'} disabled={!!d.busy} onPress={toggle} style={[s.control,!settings&&s.sliders]}>
         {settings?<Text style={s.text}>Закрыть</Text>:<Icon name="settings" size={22}/>}
       </Button>
@@ -127,7 +127,7 @@ export default function ChapterListScreen({navigation}){
                   <Icon name={here?'book':done?'check':'chev'} size={17} color={color}/>
                 </View>}
               </Button>
-              {transfer&&<Button disabled={!!d.busy} style={s.control} onPress={()=>has?d.remove(c):d.base?d.run([c]):d.startImport()}>
+              {transfer&&<Button disabled={!!d.busy} style={s.control} onPress={()=>has?d.remove(c):d.base?d.run([c]):navigation.goBack()}>
                 <Text style={s.accent}>{has?'Удалить':d.base?'↓ '+megabytes(chapterSize(c)):'Импорт'}</Text>
               </Button>}
             </View>;
@@ -163,5 +163,7 @@ const s=StyleSheet.create({
   input:{backgroundColor:'#22222e',padding:14,color:'white',borderRadius:10,marginBottom:12},
   option:{flexDirection:'row',justifyContent:'space-between',paddingVertical:18,borderBottomWidth:1,borderColor:colors.line}
 });
+
+
 
 
