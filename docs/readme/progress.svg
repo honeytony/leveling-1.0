@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 112" width="432" height="112">
+  <rect width="432" height="112" rx="8" fill="#101016"/>
+  <path fill="#ff3528" d="M0 10H9L0 50ZM348 112l84-16v8zM372 112l60-6v6z"/>
+  <path d="M5 3h14v19l-7-5-7 5zM9 8h6" transform="translate(24 33) scale(1.8)" stroke="#54ecff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <g font-family="Arial,sans-serif" fill="#fafafa">
+    <text x="88" y="49" font-size="27" font-weight="900" font-style="italic"><tspan fill="#ff483c">03 / </tspan>PROGRESS</text>
+    <text x="88" y="80" font-size="19">Продолжай с места остановки</text>
+  </g>
+</svg>
