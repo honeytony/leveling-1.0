@@ -1,0 +1,117 @@
+import React,{useRef,useCallback,useEffect,useState} from 'react';
+import {Asset} from 'expo-asset';
+import {FlatList} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
+import {useShelf,original} from '../hooks/useShelf';
+import {useReadingProgress} from '../hooks/useReadingProgress';
+import {coverUri} from '../services/shelf';
+import {Wordmark} from './SplashScreen.web';
+import {getPreference} from './preferences';
+import StartupSwitch from './StartupSwitch.web';
+import './shelf.css';
+
+const night=Asset.fromModule(require('../../assets/night.webp')).uri;
+
+function Volume({item}){
+  const [src,set]=useState();
+  useEffect(()=>{
+    let active=true;
+    if(item.cover)set("data:image/jpeg;base64,"+item.cover);
+    else if(item.id) coverUri(item).then(url=>{if(active)set(url)}).catch(()=>{});
+    return ()=>{active=false};
+  },[item.key,item.cover]);
+  return <span className="volume" aria-hidden="true">
+    {item.id || item.cover ? src && <img src={src} alt=""/> : <>
+      <span className="panel" style={{backgroundImage:'url('+night+')'}}/>
+      <strong>Поднятие<br/>уровня<br/><small>в одиночку</small></strong>
+    </>}
+  </span>;
+}
+
+const plural=new Intl.PluralRules('ru');
+function count(n,forms){
+  return n+' '+forms[{one:0,few:1,many:2}[plural.select(n)]??2];
+}
+const chaptersLabel=n=>count(n,['глава','главы','глав']);
+
+export function Shelf({navigation}){
+  const [preview,setPreview]=useState(null);
+  const {items,pct,error,ready,add,open,cancelImport}=useShelf(navigation,setPreview);
+  const [query,search]=useState('');
+  const [recent,setRecent]=useState(null);
+  useFocusEffect(useCallback(()=>{setRecent(getPreference('recent'))},[]));
+  const started=useRef(false);
+  useEffect(()=>{
+    if(!ready||started.current)return;
+    started.current=true;
+    const id=getPreference('start');
+    const selected=id&&items.find(item=>(item.id||'@legacy')===id);
+    if(selected)open(selected);
+  },[items,ready,open]);
+
+  const term=query.trim().toLowerCase();
+  const filtered=items.filter(i=>i.title.toLowerCase().includes(term));
+  const last=recent&&items.find(i=>(i.id||null)===recent.id);
+  const busy=pct!==null;
+  return <main className="library"><div className="wrap">
+    <header><Wordmark/>
+      {!busy&&!!items.length&&<button className="add" onClick={add}><span>+</span> Импорт</button>}
+    </header>
+    {(busy||!!items.length)&&<h1>Библиотека</h1>}
+    {error&&<p role="alert">{error}</p>}
+    {!ready&&!error&&<p>Загрузка…</p>}
+    {busy?<section className="intro importing">
+      {preview&&<Volume item={preview}/>}
+      <h2>{preview?.title||'Добавление серии'}</h2>
+      <p role="status">Импорт файла · {pct}%</p>
+      <progress aria-label="Импорт" value={pct} max="100"/>
+      <p>Оставь приложение открытым</p>
+      <button className="stop" onClick={cancelImport}>Остановить импорт</button>
+    </section>:ready&&!items.length?<section className="empty">
+      <img src={Asset.fromModule(require('../../docs/readme/footer.webp')).uri} alt=""/>
+      <h1>Первая манхва</h1>
+      <p>Выбери файл .webtoon на устройстве.<br/>После импорта можно читать без сети.</p>
+      <button className="pill" onClick={add}>Выбрать файл</button>
+    </section>:!!items.length&&<>
+      <input type="search" aria-label="Поиск по названию" placeholder="Поиск по названию" value={query} onChange={e=>search(e.target.value)}/>
+      {last&&!term&&<>
+        <h2>Продолжить</h2>
+        <button className="recent" onClick={()=>open(last,recent.chapter)}>
+          <Volume item={last}/><span><b>{last.title}</b>
+          <small>Глава {recent.chapter}<span>{recent.percent}%</span></small>
+          <progress aria-label="Прогресс главы" value={recent.percent} max="100"/></span>
+        </button>
+      </>}
+      <h2>На устройстве <span>{count(filtered.length,['серия','серии','серий'])}</span></h2>
+      <div className="shelves">{filtered.map(item=>
+        <button key={item.key||'legacy'} onClick={()=>open(item)}>
+          <Volume item={item}/><b>{item.title}</b><small>{chaptersLabel(item.count)}</small>
+        </button>)}</div>
+      {!filtered.length&&<p>Ничего не найдено</p>}
+    </>}
+    {!busy&&!items.some(i=>!i.id)&&ready&&<button className="network" onClick={()=>open(original)}>Сетевая библиотека Leveling <span>›</span></button>}
+  </div></main>;
+}
+
+export function Book({navigation,route}){
+  const {item,catalog}=route.params;
+  const {ready,lastRead,readChapters,loadProgress}=useReadingProgress(item.id);
+  useFocusEffect(useCallback(()=>{loadProgress()},[loadProgress]));
+  const chapters=Object.keys(catalog).map(Number);
+  const resume=!!catalog[lastRead.chapter];
+  const start=resume?lastRead.chapter:chapters[0];
+  const read=chapter=>navigation.navigate('ChapterReader',{chapter,bookId:item.id,title:item.title,catalog});
+  return <main className="library details"><div className="wrap">
+    <button className="back" onClick={()=>navigation.goBack()}>‹　Библиотека</button>
+    <FlatList data={chapters} keyExtractor={String} ListHeaderComponent={<section className="intro">
+      <Volume item={item}/><h1>{item.title}</h1>
+      <small>{chaptersLabel(chapters.length)} · На устройстве</small>
+      <button className="pill" disabled={!ready} onClick={()=>read(start)}>{resume?'Продолжить':'Читать'} · Глава {start}</button>
+      <p>{item.description}</p>
+      <StartupSwitch id={item.id}/>
+      <h2>Главы</h2>
+    </section>} renderItem={({item:c})=><button className="chapter" onClick={()=>read(c)}>
+      Глава {c}<small className={c===lastRead.chapter?'active':''}>{c===lastRead.chapter?'Вы здесь':readChapters.includes(c)?'Прочитано':'›'}</small>
+    </button>}/>
+  </div></main>;
+}

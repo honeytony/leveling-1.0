@@ -10,6 +10,13 @@ export default function SplashScreen({navigation}) {
 
   return (
     <div className="mb-intro">
+      <Wordmark/>
+    </div>
+  );
+}
+
+export function Wordmark(){
+  return (
       <svg viewBox="0 0 690 180" role="img" aria-label="MangaBox" fillRule="evenodd">
         <g transform="translate(48 36) skewX(-16)">
           <g className="mb-manga" fill="#fffaf3">
@@ -27,6 +34,5 @@ export default function SplashScreen({navigation}) {
         </g>
         <path className="mb-streak" fill="#ff2915" d="M24 165L218 137 199 145 256 139Z M372 33L656 4 553 23 565 17Z"/>
       </svg>
-    </div>
   );
 }

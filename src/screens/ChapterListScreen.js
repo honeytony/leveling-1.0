@@ -1,5 +1,5 @@
 import React,{useCallback,useState} from 'react';
-import {View,Text,TouchableOpacity as Button,Image,FlatList,StyleSheet,TextInput,
+import {Platform,View,Text,TouchableOpacity as Button,Image,FlatList,StyleSheet,TextInput,
   useWindowDimensions,ActivityIndicator,ScrollView} from 'react-native';
 import {Image as Cover} from 'expo-image';
 import {LinearGradient} from 'expo-linear-gradient';
@@ -11,7 +11,9 @@ import {useReadingProgress} from '../hooks/useReadingProgress';
 import {getAllChapters,chapterSize,megabytes,getChapterImages} from '../utils/assetsMap';
 
 const chapters=getAllChapters();
-const colors={bg:'#101016',text:'#f6f5ff',gray:'#abaaba',accent:'#baa3ff',line:'#292930'};
+const web=Platform.OS==='web';
+const StartupSwitch=web?require('./StartupSwitch.web').default:null;
+const colors=web?{bg:'#0d0d10',text:'#fafafa',gray:'#a4a4ab',accent:'#ff5948',line:'#292930'}:{bg:'#101016',text:'#f6f5ff',gray:'#abaaba',accent:'#baa3ff',line:'#292930'};
 const icons={
   settings:require('../../assets/settings.png'),sort:require('../../assets/sort.png'),
   next:require('../../assets/next.png'),book:require('../../assets/book.png'),
@@ -102,6 +104,7 @@ export default function ChapterListScreen({navigation}){
           <Text style={s.kicker}>{pct?'Вы остановились на '+pct+'%':'Поднятие уровня в одиночку'}</Text>
           <Text style={s.title}>Глава {current}</Text>
           <Action title={pct||lastRead.imageIndex||lastRead.fraction||lastRead.chapter!==0||readChapters.length?'Продолжить чтение':'Начать чтение'} onPress={()=>open(current)}/>
+          {web&&d.saved.length>0&&<div className="library" style={{height:"auto",background:"transparent"}}><StartupSwitch id="@legacy"/></div>}
         </View>
         {feedback}
         <View style={[s.line,{marginHorizontal:20,marginTop:12}]}>
@@ -152,7 +155,7 @@ const s=StyleSheet.create({
   text:{fontSize:16,fontWeight:'600',color:colors.text},
   small:{fontSize:13,color:colors.gray},
   accent:{fontSize:14,color:colors.accent,fontWeight:'600'},
-  action:{backgroundColor:'#8451eb',borderRadius:11,paddingHorizontal:17,minHeight:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
+  action:{backgroundColor:web?'#bd3527':'#8451eb',borderRadius:11,paddingHorizontal:17,minHeight:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
   actionTitle:{fontSize:16,fontWeight:'700',color:'white'},
   item:{height:55,flexDirection:'row',borderTopWidth:1,borderColor:colors.line,alignItems:'center'},
   footer:{paddingTop:14,paddingHorizontal:20,borderTopWidth:1,borderColor:colors.line,flexDirection:'row',justifyContent:'space-between'},

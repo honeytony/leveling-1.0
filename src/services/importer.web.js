@@ -24,7 +24,7 @@ function pick(){
 let cancelled=false;
 export function cancelImport(){cancelled=true}
 
-export async function importFile(progress){
+export async function importFile(progress,preview){
   cancelled=false;
   const file=await pick();
   if(!file) return false;
@@ -68,6 +68,7 @@ export async function importFile(progress){
     if(manifest.format!=='webtoon'||manifestCRC!==checks['manifest.json'])bad();
     await read('chapters.json');
   }else validate(manifest);
+  preview?.(legacy?null:{title:manifest.title,cover:manifest.cover});
   const known=await inventory();
   const pages=legacy?Object.values(catalog).flat():manifest.pages;
   const need=pages.reduce((s,p)=>s+(known[p.path]===p.size?0:p.size),0);
