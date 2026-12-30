@@ -3,7 +3,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at center, #171016, #060709 65%);
+  background: #000000;
 }
 .mb-intro svg {
   width: min(82vw, 115vh, 600px);

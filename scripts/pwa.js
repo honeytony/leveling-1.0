@@ -4,25 +4,34 @@ const crypto = require('node:crypto');
 
 async function build(){
   fs.renameSync('dist/_expo','dist/bundle');
-  fs.copyFileSync('assets/favicon.svg','dist/favicon.svg');
+  const artwork = fs.readFileSync('assets/favicon.svg');
+  const version = crypto.createHash('sha256').update(artwork).digest('hex').slice(0,10);
+  const base = '/mb-' + version;
+  fs.writeFileSync('dist'+base+'.svg',artwork);
   const icons = [];
   for(const n of [180,192,512]){
-    const src='/icon-'+n+'.png';
-    await sharp('assets/icon.png').resize(n,n).flatten({background:'#1A1A1A'}).png().toFile('dist'+src);
-    icons.push({src:'.'+src,sizes:n+'x'+n,type:'image/png'});
+    const src=base+'-'+n+'.png';
+    await sharp(artwork).resize(n,n).removeAlpha().png().toFile('dist'+src);
+    icons.push({src:'.'+src,sizes:n+'x'+n,type:'image/png',purpose:'any'});
   }
+  // Keep the letters inside the Android mask safe area.
+  const mask=base+'-maskable.png';
+  await sharp(artwork).resize(460,460).extend({
+    top:26,bottom:26,left:26,right:26,background:'#000000'
+  }).removeAlpha().png().toFile('dist'+mask);
+  icons.push({src:'.'+mask,sizes:'512x512',type:'image/png',purpose:'maskable'});
   fs.writeFileSync('dist/manifest.webmanifest',JSON.stringify({
     name:'MangaBox',short_name:'MangaBox',lang:'ru',display:'standalone',
-    start_url:'./',scope:'./',background_color:'#060709',theme_color:'#101016',icons
+    start_url:'./',scope:'./',background_color:'#000000',theme_color:'#000000',icons
   }));
   const html=fs.readFileSync('dist/index.html','utf8').replace('<html lang="en">','<html lang="ru">')
-    .replace('</head>',`<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+    .replace('</head>',`<link rel="icon" type="image/svg+xml" sizes="any" href="${base}.svg">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="apple-touch-icon" href="/icon-180.png">
-    <meta name="theme-color" content="#101016">
+    <link rel="apple-touch-icon" href="${base}-180.png">
+    <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <style>
-      body { background-color: #060709; }
+      body { background-color: #000000; }
       [data-testid="reader-page"], [data-testid="reader-page"] * {
         -webkit-touch-callout: none;
         -webkit-user-select: none;

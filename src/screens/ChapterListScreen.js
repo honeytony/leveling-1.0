@@ -13,7 +13,7 @@ import {getAllChapters,chapterSize,megabytes,getChapterImages} from '../utils/as
 const chapters=getAllChapters();
 const web=Platform.OS==='web';
 const StartupSwitch=web?require('./StartupSwitch.web').default:null;
-const colors=web?{bg:'#0d0d10',text:'#fafafa',gray:'#a4a4ab',accent:'#ff5948',line:'#292930'}:{bg:'#101016',text:'#f6f5ff',gray:'#abaaba',accent:'#baa3ff',line:'#292930'};
+const colors=web?{bg:'#000000',text:'#fafafa',gray:'#a4a4ab',accent:'#ff5948',line:'#292930'}:{bg:'#000000',text:'#f6f5ff',gray:'#abaaba',accent:'#baa3ff',line:'#292930'};
 const icons={
   settings:require('../../assets/settings.png'),sort:require('../../assets/sort.png'),
   next:require('../../assets/next.png'),book:require('../../assets/book.png'),
@@ -72,8 +72,8 @@ export default function ChapterListScreen({navigation}){
     <StatusBar style="light"/>
     {!settings && <View pointerEvents="none" style={[s.art,{height:(compact?210:275)+top-12}]}>
       <Cover source={require('../../assets/night.webp')} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{top:'47%',left:'50%'}}/>
-      <LinearGradient colors={['#101016','#10101666','transparent']} start={{x:0,y:0}} end={{x:1,y:0}} style={StyleSheet.absoluteFill}/>
-      <LinearGradient colors={['#101016aa','transparent','#101016']} locations={[0,.43,.93]} style={StyleSheet.absoluteFill}/>
+      <LinearGradient colors={['#000000','#00000066','transparent']} start={{x:0,y:0}} end={{x:1,y:0}} style={StyleSheet.absoluteFill}/>
+      <LinearGradient colors={['#000000aa','transparent','#000000']} locations={[0,.43,.93]} style={StyleSheet.absoluteFill}/>
     </View>}
     <View style={[s.line,{paddingHorizontal:20,paddingTop:top}]}>
       <Button onPress={()=>navigation.goBack()}><Text style={s.brand}>‹ Библиотека</Text></Button>
@@ -147,7 +147,7 @@ const s=StyleSheet.create({
   art:{position:'absolute',top:0,left:0,right:0,overflow:'hidden'},
   line:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8},
   control:{flexDirection:'row',minHeight:44,alignItems:'center',justifyContent:'flex-end',minWidth:44,gap:8},
-  sliders:{justifyContent:'center',borderRadius:22,backgroundColor:'#10101666'},
+  sliders:{justifyContent:'center',borderRadius:22,backgroundColor:'#00000066'},
   brand:{color:colors.text,fontWeight:'900',fontStyle:'italic',fontSize:20,letterSpacing:-.7},
   title:{color:colors.text,fontSize:32,fontWeight:'800',letterSpacing:-1,marginTop:6,marginBottom:16},
   heading:{fontSize:20,color:colors.text,fontWeight:'700'},

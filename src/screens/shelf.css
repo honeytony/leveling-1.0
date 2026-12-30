@@ -1,5 +1,5 @@
 .library {
-  height:100%; overflow:auto; color:#fafafa; background:#0d0d10;
+  height:100%; overflow:auto; color:#fafafa; background:#000000;
   font:16px system-ui,sans-serif; overflow-wrap:anywhere;
 }
 .library * {box-sizing:border-box}
@@ -8,14 +8,14 @@
 .library button:disabled {opacity:.55;cursor:default}
 .library button:active {opacity:.75}
 .library header,.library .chapter,.library .network {display:flex;justify-content:space-between;align-items:center;gap:8px}
-.library h1,.library h2 {margin:0;letter-spacing:-.04em;line-height:1.15}
+.library h1,.library h2 {margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.15}
 .library h1 {font-size:clamp(26px,8vw,32px)}
 .library h2 {font-size:21px;margin:30px 0 20px}
-.library h2 span,.library small,.library p {color:#a4a4ab}
+.library h2 span,.library small,.library p {color:#b1bdbc}
 .library h2 span {font-size:14px;font-weight:500;float:right;margin-top:6px;letter-spacing:0}
 .library .pill {background:#f4f7ff;color:#10131b;font-size:15px;font-weight:650;padding:0 17px;min-height:52px;width:100%;border-radius:15px;white-space:nowrap}
-.library input {width:100%;border:0;background:#1c1c21;color:white;font:inherit;padding:13px 16px;border-radius:14px;margin-top:24px}
-.library progress {display:block;width:100%;height:4px;border:0;border-radius:4px;overflow:hidden;accent-color:#ff533f;background:#34343b}
+.library input {width:100%;border:0;background:#222a2b;color:white;font:inherit;padding:13px 16px;border-radius:14px;margin-top:24px}
+.library progress {display:block;width:100%;height:4px;border:0;border-radius:4px;overflow:hidden;accent-color:#a7ccb9;background:#34343b}
 .library [role] {margin-top:16px}
 .library [role=alert] {color:#ffaba9}
 .library .shelves {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,30%),1fr));gap:28px 12px;align-items:start}
@@ -25,7 +25,7 @@
   display:block;position:relative;width:calc(100% - 6px);aspect-ratio:320/456;container-type:inline-size;
   background:#26303e;border-radius:5px 3px 3px 5px;isolation:isolate;
   box-shadow:1px 1px #aaa397,2px 2px #eee8db,3px 3px #bab3a6,4px 4px #e7e2d8,5px 5px #898478,6px 6px #272830,7px 13px 17px #000b;
-  transform:rotate(-2deg);transition:transform .2s;
+  transform:rotate(-1deg);transition:transform .2s;
 }
 .volume img,.volume .panel,.volume:after {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .volume img {object-fit:cover}
@@ -38,7 +38,7 @@
 .volume strong {position:absolute;inset:auto 0 0;padding:28% 8% 10%;background:linear-gradient(transparent,#070911 72%);text-transform:uppercase;text-align:left;font:italic 1000 13cqw/.88 system-ui;letter-spacing:-.07em}
 .volume strong small {color:#abcfff;font-size:10cqw}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .shelves button:hover .volume {transform:translateY(-5px) rotate(-2deg)}
+  .shelves button:hover .volume {transform:translateY(-5px) rotate(-1deg)}
 }
 .library .intro {text-align:center;padding:30px 0 0}
 .intro .volume {width:min(42vw,19vh,190px);margin:0 auto 34px;transform:perspective(800px) rotateY(-10deg) rotateZ(-5deg)}
@@ -52,18 +52,19 @@
 .details .pill {margin:26px 0 8px}
 .details p {white-space:pre-line;text-align:left}
 .library progress::-webkit-progress-bar {background:#34343b}
-.library progress::-webkit-progress-value {background:#ff533f}
-.library progress::-moz-progress-bar {background:#ff533f}
+.library progress::-webkit-progress-value {background:#a7ccb9}
+.library progress::-moz-progress-bar {background:#a7ccb9}
 .library header {height:44px;margin-bottom:32px}
 .library header svg {width:118px}
-.library .add {background:#1c1c21;padding:10px 16px;border-radius:24px;font-size:14px;font-weight:600}
-.library .add span {color:#ff533f;font-size:19px;vertical-align:-1px;margin-right:4px}
+.library .mb-box,.library .mb-streak {fill:#a7ccb9}
+.library .mb-streak {opacity:.5}
+.library .add {background:#222a2b;padding:10px 16px;border-radius:24px;font-size:14px;font-weight:600}
+.library .add span {color:#a7ccb9;font-size:19px;vertical-align:-1px;margin-right:4px}
 .library .empty {max-width:480px;margin:auto}
-.empty img {width:100%;aspect-ratio:1.16;object-fit:cover;border-radius:20px;margin-bottom:28px}
 .empty p {margin:20px 0 32px}
-.library .stop,.library .active {color:#ff5743}
+.library .stop,.library .active {color:#a7ccb9}
 .library .stop {min-height:48px}
-.library .recent {background:#1c1c21;display:flex;width:100%;align-items:center;gap:20px;padding:14px;border-radius:16px;text-align:left}
+.library .recent {background:#222a2b;display:flex;width:100%;align-items:center;gap:20px;padding:14px;border-radius:16px;text-align:left}
 .recent .volume {width:70px;flex:none}
 .recent>span:last-child {flex:1;min-width:0}
 .recent b {font-size:18px}
@@ -75,6 +76,6 @@
 .library .startup {display:flex;align-items:center;text-align:left;gap:14px;justify-content:space-between;width:100%;min-height:44px;font-size:15px}
 .startup span {background:#42424b;border-radius:16px;padding:3px;width:48px;flex:none}
 .startup span:before {content:"";display:block;border-radius:50%;background:white;width:22px;height:22px}
-.startup[aria-checked=true] span {background:#ff533f}
+.startup[aria-checked=true] span {background:#a7ccb9}
 .startup[aria-checked=true] span:before {transform:translateX(20px)}
-.library .volume {box-shadow:1px 0 #999,2px 1px #eee8db,3px 2px #bab3a6,4px 3px #272830,5px 9px 14px #0009}
+.library .volume {box-shadow:1px 0 #999,2px 1px #eee8db,3px 2px #bab3a6,4px 3px #272830,5px 9px 14px #0005}

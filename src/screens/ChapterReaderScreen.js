@@ -63,7 +63,7 @@ export default function ChapterReaderScreen({route,navigation}){
   },[ready,chapter,route.params.bookId]);
   if(!ready) return <View style={{flex:1,backgroundColor:'black'}}/>;
   if(initial.current===null) initial.current=lastRead.chapter===chapter?Math.min(lastRead.imageIndex,pages.length-1):0;
-  return <View style={{flex:1,backgroundColor:web?'#0d0d10':'black',maxHeight:height,paddingTop:web?insets.top:0}}>
+  return <View style={{flex:1,backgroundColor:'#000000',maxHeight:height,paddingTop:web?insets.top:0}}>
     <FlatList ref={list} style={{flex:1}} key={chapter} data={pages} keyExtractor={p=>p.path}
       getItemLayout={(_,i)=>layouts[i]}       onContentSizeChange={(_,h)=>{
         if(restored.current || !h) return;
@@ -96,7 +96,7 @@ export default function ChapterReaderScreen({route,navigation}){
         <Text style={{color:'white',fontSize:16,fontWeight:'bold'}}>{next===undefined?'К списку глав':'Следующая глава →'}</Text>
       </TouchableOpacity>
 }/>
-    <View style={{backgroundColor:web?'#0d0d10':'#101016',paddingBottom:insets.bottom}}>
+    <View style={{backgroundColor:'#000000',paddingBottom:insets.bottom}}>
       <View style={{height:2,backgroundColor:'#34343b'}}>
         <View style={{width:percent+'%',height:2,backgroundColor:web?'#ff533f':'#b7a0ff'}}/>
       </View>

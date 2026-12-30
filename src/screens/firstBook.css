@@ -1,0 +1,100 @@
+.library .first-use {max-width:520px}
+.first-use header {margin-bottom:clamp(16px,5svh,54px)}
+.first-use .empty {text-align:center}
+.first-use .empty p {margin:18px 0 0;font-size:15px}
+.first-use .first-import {
+  width:min(82%,280px);
+  min-height:50px;
+  border-radius:16px;
+  background:#b7d4c5;
+  color:#1b3028;
+  font-size:16px;
+  font-weight:650;
+}
+.first-art {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:clamp(24px,6svh,58px) 0 clamp(36px,8svh,78px);
+  perspective:1500px;
+  perspective-origin:50% 43%;
+  background:radial-gradient(ellipse at 50% 48%,#a6cbb51a,transparent 68%);
+  pointer-events:none;
+}
+.first-book {
+  width:min(92%,48svh,408px);
+  aspect-ratio:1.62;
+  perspective:1200px;
+  transform:rotateX(10deg) rotateZ(-2deg);
+}
+@media (max-height:620px) {
+  .first-use header {margin-bottom:16px}
+  .first-art {padding:24px 0 36px}
+  .first-use .network {margin-top:20px}
+}
+.first-book .leaf {
+  position:absolute;
+  inset:0 0 0 50%;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  border-radius:2px 6px 6px 2px;
+}
+.first-book .right-page,.first-book .front-cover span,.first-book .front-cover div {
+  box-shadow:0 2px #b9b2a6,0 4px #ebe6dc,0 6px #756e66,0 9px #607d70,0 20px 26px #0006;
+}
+.first-book .right-page,.first-book .front-cover span {
+  background:linear-gradient(90deg,#19131977,transparent 15%,#ffffff12 95%,#17121322),
+    var(--art) right center / 200% 100% no-repeat,#fff9ed;
+  border:1px solid #eeeae0;
+}
+.first-book .right-page {transform:rotateY(0deg)}
+.first-book .front-cover {z-index:1;transform:rotateY(-176deg)}
+.first-book .front-cover > * {
+  position:absolute;
+  inset:0;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+  border-radius:inherit;
+}
+.first-book .front-cover div {
+  background:linear-gradient(90deg,#25332e,#59665f 5%,#26352f 8%,#3c5148 30%,#30443b);
+  display:grid;
+  place-items:center;
+  border:1px solid #39383c;
+}
+.first-book .front-cover svg {width:80%;margin-left:5%}
+.first-book .front-cover span {
+  transform:rotateY(180deg);
+  background-position:center,left center;
+  border-radius:6px 2px 2px 6px;
+}
+/* The inside of the cover is the left page. Keep both faces on one hinge. */
+.first-book .front-cover div {transform:translateZ(1px)}
+.first-book .front-cover span {
+  background-image:linear-gradient(270deg,#19131966,transparent 15%),var(--art);
+}
+.first-book .right-page::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#271b15aa,transparent);
+  opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .first-book {
+    --open:1.55s .22s cubic-bezier(.42,0,.38,1) backwards;
+    animation:book-center var(--open);
+  }
+  .first-book .front-cover {animation:book-open var(--open)}
+  .first-book .right-page::after {animation:page-shadow var(--open)}
+}
+/* The book starts widening only when the cover passes vertical. */
+@keyframes book-center {
+  0%,30% {transform:translateX(-25%) rotateX(10deg) rotateZ(-2deg)}
+  48% {transform:translateX(-22%) rotateX(10deg) rotateZ(-2deg)}
+  65% {transform:translateX(-12%) rotateX(10deg) rotateZ(-2deg)}
+  82% {transform:translateX(-3%) rotateX(10deg) rotateZ(-2deg)}
+  100% {transform:translateX(0) rotateX(10deg) rotateZ(-2deg)}
+}
+@keyframes book-open {from {transform:rotateY(0deg)} to {transform:rotateY(-176deg)}}
+@keyframes page-shadow {0%,25% {opacity:1} 100% {opacity:0}}

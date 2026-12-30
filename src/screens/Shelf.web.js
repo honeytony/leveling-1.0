@@ -9,8 +9,37 @@ import {Wordmark} from './SplashScreen.web';
 import {getPreference} from './preferences';
 import StartupSwitch from './StartupSwitch.web';
 import './shelf.css';
+import './firstBook.css';
 
 const night=Asset.fromModule(require('../../assets/night.webp')).uri;
+
+const firstSpread=new URL(Asset.fromModule(require('../../assets/quiet-spread.webp')).uri,document.baseURI).href;
+
+function CoverLogo(){
+  return <svg viewBox="0 0 440 100" fill="none" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round">
+    <g transform="translate(16 17) skewX(-7)" stroke="#fffaf3">
+      <path d="M0 56V5L23 42 46 5V56"/>
+      <path d="M96 19V56M96 37a17 19 0 1 0-34 0 17 19 0 1 0 34 0"/>
+      <path d="M113 56V19M113 36C113 13 146 11 146 36V56"/>
+      <path d="M196 19V51Q196 78 166 69M196 36a17 18 0 1 0-34 0 17 18 0 1 0 34 0"/>
+      <path d="M246 19V56M246 37a17 19 0 1 0-34 0 17 19 0 1 0 34 0"/>
+      <g stroke="#b7d4c5">
+        <path d="M269 5V56H291C314 56 314 30 291 30H269M269 5H288C310 5 310 30 288 30"/>
+        <ellipse cx="339" cy="37" rx="18" ry="19"/>
+        <path d="M372 19L404 56M404 19L372 56"/>
+      </g>
+    </g>
+  </svg>;
+}
+
+function FirstBook(){
+  return <div className="first-art" aria-hidden="true">
+    <div className="first-book" style={{'--art':'url('+firstSpread+')'}}>
+      <div className="leaf right-page"/>
+      <div className="leaf front-cover"><div><CoverLogo/></div><span/></div>
+    </div>
+  </div>;
+}
 
 function Volume({item}){
   const [src,set]=useState();
@@ -53,9 +82,10 @@ export function Shelf({navigation}){
   const filtered=items.filter(i=>i.title.toLowerCase().includes(term));
   const last=recent&&items.find(i=>(i.id||null)===recent.id);
   const busy=pct!==null;
-  return <main className="library"><div className="wrap">
+  const first=ready&&!busy&&!items.length;
+  return <main className="library"><div className={first?"wrap first-use":"wrap"}>
     <header><Wordmark/>
-      {!busy&&!!items.length&&<button className="add" onClick={add}><span>+</span> Импорт</button>}
+      {!busy&&ready&&!first&&<button className="add" onClick={add}><span>+</span> Импорт</button>}
     </header>
     {(busy||!!items.length)&&<h1>Библиотека</h1>}
     {error&&<p role="alert">{error}</p>}
@@ -68,10 +98,10 @@ export function Shelf({navigation}){
       <p>Оставь приложение открытым</p>
       <button className="stop" onClick={cancelImport}>Остановить импорт</button>
     </section>:ready&&!items.length?<section className="empty">
-      <img src={Asset.fromModule(require('../../docs/readme/footer.webp')).uri} alt=""/>
       <h1>Первая манхва</h1>
+      <FirstBook/>
+      <button className="first-import" onClick={add}>Импорт</button>
       <p>Выбери файл .webtoon на устройстве.<br/>После импорта можно читать без сети.</p>
-      <button className="pill" onClick={add}>Выбрать файл</button>
     </section>:!!items.length&&<>
       <input type="search" aria-label="Поиск по названию" placeholder="Поиск по названию" value={query} onChange={e=>search(e.target.value)}/>
       {last&&!term&&<>

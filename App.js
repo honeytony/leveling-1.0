@@ -12,7 +12,7 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator 
         initialRouteName="Splash"
-        screenOptions={{ headerShown: false, cardStyle:{backgroundColor:'#101016'} }}
+        screenOptions={{ headerShown: false, cardStyle:{backgroundColor:'#000000'} }}
       >
         <Stack.Screen name="Shelf" component={Shelf} />
         <Stack.Screen name="Book" component={Book} />

@@ -1,19 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>MangaBox — Ночной кадр</title>
-  <defs>
-    <linearGradient id="night" x2="0" y2="1">
-      <stop stop-color="#261a47"/>
-      <stop offset="1" stop-color="#0c0b16"/>
-    </linearGradient>
-    <linearGradient id="ink" x2="0" y2="1">
-      <stop stop-color="#ddc5ff"/>
-      <stop offset=".55" stop-color="#a57aff"/>
-      <stop offset="1" stop-color="#7637fc"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#night)"/>
-  <path fill="url(#ink)" d="M5 17 26 24 32 14 38 24 59 17 49 34 32 43 15 34Z"/>
-  <path fill="#100c21" d="M14 24 32 30 50 24 44 31 32 38 20 31Z"/>
-  <path fill="#fff" d="M32 9 38 25 32 37 26 25Z"/>
-  <path fill="url(#ink)" d="M10 36 32 47 54 36 51 44 32 54 13 44Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 320 320">
+  <title>MangaBox</title>
+  <rect width="320" height="320" fill="#0d0d10"/>
+  <!-- M and B from the PWA splash wordmark -->
+  <g transform="translate(83 111) skewX(-16)">
+    <path fill="#fffaf3" d="M0 117V0H32L46 52 61 0H94V98H68V40L48 98H38L24 40V95Z"/>
+    <path fill="#ff2915" fill-rule="evenodd" transform="translate(-289 0)" d="M389 0H448Q469 0 469 19V32Q469 44 457 48Q470 51 470 65V78Q470 98 448 98H411L389 107ZM416 20V39H436Q443 39 443 32V26Q443 20 436 20ZM416 58V78H437Q444 78 444 72V64Q444 58 437 58Z"/>
+  </g>
+  <path fill="#ff2915" d="M84 102L267 72 200 91 207 84Z M75 239L131 218 122 227 210 214Z"/>
 </svg>
