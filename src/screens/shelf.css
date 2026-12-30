@@ -1,5 +1,7 @@
 .library {
-  height:100%; overflow:auto; color:#fafafa; background:#000000;
+  /* The navigation card can grow with its content while Expo locks body scrolling. */
+  height:100%; max-height:100vh; max-height:100dvh;
+  overflow-x:hidden; overflow-y:auto; color:#fafafa; background:#000000;
   font:16px system-ui,sans-serif; overflow-wrap:anywhere;
 }
 .library * {box-sizing:border-box}
