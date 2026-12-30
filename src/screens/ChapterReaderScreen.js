@@ -63,14 +63,8 @@ export default function ChapterReaderScreen({route,navigation}){
   },[ready,chapter,route.params.bookId]);
   if(!ready) return <View style={{flex:1,backgroundColor:'black'}}/>;
   if(initial.current===null) initial.current=lastRead.chapter===chapter?Math.min(lastRead.imageIndex,pages.length-1):0;
-  return <View style={{flex:1,backgroundColor:web?'#0d0d10':'black',maxHeight:height}}>
-    {web&&<View style={{flexDirection:'row',alignItems:'center',paddingHorizontal:22,paddingTop:insets.top,minHeight:66}}>
-      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Список глав" style={{flex:1,paddingVertical:15}} onPress={()=>navigation.goBack()}>
-        <Text numberOfLines={1} style={{color:'white',fontSize:16}}>‹　{route.params.title||'Поднятие уровня в одиночку'}</Text>
-      </TouchableOpacity>
-      <Text style={{color:'#aaaab1'}}>{chapters.indexOf(chapter)+1} / {chapters.length}</Text>
-    </View>}
-    <FlatList ref={list} style={{maxHeight:height}} key={chapter} data={pages} keyExtractor={p=>p.path}
+  return <View style={{flex:1,backgroundColor:web?'#0d0d10':'black',maxHeight:height,paddingTop:web?insets.top:0}}>
+    <FlatList ref={list} style={{flex:1}} key={chapter} data={pages} keyExtractor={p=>p.path}
       getItemLayout={(_,i)=>layouts[i]}       onContentSizeChange={(_,h)=>{
         if(restored.current || !h) return;
         const pos=layouts[initial.current];
@@ -93,7 +87,7 @@ export default function ChapterReaderScreen({route,navigation}){
         if(restored.current) saveProgress(chapter,index,Math.max(0,(y-layouts[index].offset)/layouts[index].length));
         if(y+e.layoutMeasurement.height>=e.contentSize.height-100) markChapterAsRead(chapter);
       }}
-      ListFooterComponent={<TouchableOpacity style={{backgroundColor:web?'#1c1c21':'#8451eb',padding:15,margin:20,borderRadius:10,alignItems:'center',marginBottom:100}}
+      ListFooterComponent={<TouchableOpacity style={{backgroundColor:web?'#1c1c21':'#8451eb',padding:15,margin:20,borderRadius:10,alignItems:'center'}}
         onPress={()=>{
           markChapterAsRead(chapter);
           if(next===undefined) return navigation.goBack();
@@ -102,32 +96,27 @@ export default function ChapterReaderScreen({route,navigation}){
         <Text style={{color:'white',fontSize:16,fontWeight:'bold'}}>{next===undefined?'К списку глав':'Следующая глава →'}</Text>
       </TouchableOpacity>
 }/>
-    {web?<View style={{paddingHorizontal:22,paddingTop:20,paddingBottom:28+insets.bottom}}>
-      <View style={{flexDirection:'row',justifyContent:'space-between',marginBottom:18}}>
-        <Text style={{color:'white',fontSize:18,fontWeight:'600'}}>Глава {chapter}</Text>
-        <Text style={{color:'white',fontSize:15}}>{percent}%</Text>
+    <View style={{backgroundColor:web?'#0d0d10':'#101016',paddingBottom:insets.bottom}}>
+      <View style={{height:2,backgroundColor:'#34343b'}}>
+        <View style={{width:percent+'%',height:2,backgroundColor:web?'#ff533f':'#b7a0ff'}}/>
       </View>
-      <View style={{backgroundColor:'#34343b',height:4,borderRadius:2}}>
-        <View style={{backgroundColor:'#ff533f',height:4,width:percent+'%',borderRadius:2}}/>
-        <View style={{position:'absolute',left:percent+'%',top:-5,marginLeft:-7,width:14,height:14,borderRadius:7,backgroundColor:'white'}}/>
-      </View>
-    </View>:<View style={{position:'absolute',bottom:0,left:0,right:0,backgroundColor:'#101016f5',paddingBottom:insets.bottom}}>
-      <View style={{width:percent+'%',height:2,backgroundColor:'#b7a0ff'}}/>
-      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:18}}>
+      <View style={{flexDirection:'row',alignItems:'center',paddingHorizontal:14,gap:12}}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Список глав"
           onPress={()=>navigation.goBack()} activeOpacity={0.65}
-          style={{flexDirection:'row',alignItems:'center',gap:10,minHeight:48,paddingRight:16}}>
+          style={{flex:1,flexDirection:'row',alignItems:'center',gap:10,minHeight:44}}>
           <View style={{gap:4}}>
             {[0,1,2].map(i=><View key={i} style={{flexDirection:'row',alignItems:'center',gap:3}}>
               <View style={{width:3,height:3,borderRadius:2,backgroundColor:'#baa3ff'}}/>
               <View style={{width:13,height:2,borderRadius:1,backgroundColor:'#baa3ff'}}/>
             </View>)}
           </View>
-          <Text style={{color:'#f6f5ff',fontSize:15,fontWeight:'600'}}>Глава {chapter}</Text>
+          <Text style={{color:'#f6f5ff',fontSize:14,fontWeight:'600'}}>Глава {chapter}</Text>
+          {web&&<Text numberOfLines={1} style={{flex:1,color:'#aaaab1',fontSize:13}}>
+            {route.params.title||'Поднятие уровня в одиночку'}
+          </Text>}
         </TouchableOpacity>
-        <Text style={{color:'#baa3ff',fontSize:14}}>{percent}%</Text>
+        <Text style={{color:'#baa3ff',fontSize:14,fontVariant:['tabular-nums']}}>{percent}%</Text>
       </View>
-    </View>}
+    </View>
   </View>;
 }
-
