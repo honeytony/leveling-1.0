@@ -62,7 +62,7 @@
   place-items:center;
   border:1px solid #39383c;
 }
-.first-book .front-cover svg {width:80%;margin-left:5%}
+.first-book .front-cover svg {width:83%;margin-left:4%}
 .first-book .front-cover span {
   transform:rotateY(180deg);
   background-position:center,left center;
@@ -82,19 +82,19 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .first-book {
-    --open:1.55s .22s cubic-bezier(.42,0,.38,1) backwards;
-    animation:book-center var(--open);
+    --open:1.55s .22s backwards;
+    animation:book-center var(--open) cubic-bezier(.68,0,.48,1);
   }
-  .first-book .front-cover {animation:book-open var(--open)}
-  .first-book .right-page::after {animation:page-shadow var(--open)}
+  .first-book .front-cover {animation:book-open var(--open) cubic-bezier(.42,0,.38,1)}
+  .first-book .right-page::after {animation:page-shadow var(--open) ease-in-out}
+  .first-use .empty h1 {animation:lift-in .38s ease-out both}
+  .first-use .first-import {animation:lift-in .45s .18s ease-out both}
+  .first-use .empty p {animation:lift-in .45s .26s ease-out both}
 }
-/* The book starts widening only when the cover passes vertical. */
+/* Keep the spine moving on one curve as the cover passes vertical. */
 @keyframes book-center {
-  0%,30% {transform:translateX(-25%) rotateX(10deg) rotateZ(-2deg)}
-  48% {transform:translateX(-22%) rotateX(10deg) rotateZ(-2deg)}
-  65% {transform:translateX(-12%) rotateX(10deg) rotateZ(-2deg)}
-  82% {transform:translateX(-3%) rotateX(10deg) rotateZ(-2deg)}
-  100% {transform:translateX(0) rotateX(10deg) rotateZ(-2deg)}
+  from {transform:translateX(-25%) rotateX(10deg) rotateZ(-2deg)}
+  to {transform:translateX(0) rotateX(10deg) rotateZ(-2deg)}
 }
 @keyframes book-open {from {transform:rotateY(0deg)} to {transform:rotateY(-176deg)}}
 @keyframes page-shadow {0%,25% {opacity:1} 100% {opacity:0}}
