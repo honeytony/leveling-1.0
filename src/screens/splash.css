@@ -1,0 +1,27 @@
+.mb-intro {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #171016, #060709 65%);
+}
+.mb-intro svg {
+  width: min(82vw, 115vh, 600px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mb-manga { animation: mb-slide 360ms cubic-bezier(.16,.85,.25,1) both }
+  .mb-box { --offset: 95px; animation: mb-slide 320ms 80ms cubic-bezier(.16,.85,.25,1) both }
+  .mb-streak { animation: mb-slash 240ms 280ms ease-out both }
+  .mb-intro svg { animation: mb-exit 170ms 830ms ease-in forwards }
+}
+@keyframes mb-slide {
+  from { opacity: 0; transform: translateX(var(--offset,-95px)) }
+  to { opacity: 1; transform: translateX(0) }
+}
+@keyframes mb-slash {
+  from { clip-path: inset(0 100% 0 0) }
+  to { clip-path: inset(0) }
+}
+@keyframes mb-exit {
+  to { opacity: 0; transform: scale(1.05) }
+}

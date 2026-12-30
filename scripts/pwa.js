@@ -13,7 +13,7 @@ async function build(){
   }
   fs.writeFileSync('dist/manifest.webmanifest',JSON.stringify({
     name:'MangaBox',short_name:'MangaBox',lang:'ru',display:'standalone',
-    start_url:'./',scope:'./',background_color:'#000000',theme_color:'#101016',icons
+    start_url:'./',scope:'./',background_color:'#060709',theme_color:'#101016',icons
   }));
   const html=fs.readFileSync('dist/index.html','utf8').replace('<html lang="en">','<html lang="ru">')
     .replace('</head>',`<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
@@ -22,6 +22,7 @@ async function build(){
     <meta name="theme-color" content="#101016">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <style>
+      body { background-color: #060709; }
       [data-testid="reader-page"], [data-testid="reader-page"] * {
         -webkit-touch-callout: none;
         -webkit-user-select: none;
