@@ -12,7 +12,7 @@ async function build(){
     icons.push({src:'.'+src,sizes:n+'x'+n,type:'image/png'});
   }
   fs.writeFileSync('dist/manifest.webmanifest',JSON.stringify({
-    name:'LevelingOffline',short_name:'Leveling',lang:'ru',display:'standalone',
+    name:'MangaBox',short_name:'MangaBox',lang:'ru',display:'standalone',
     start_url:'./',scope:'./',background_color:'#000000',theme_color:'#101016',icons
   }));
   const html=fs.readFileSync('dist/index.html','utf8').replace('<html lang="en">','<html lang="ru">')

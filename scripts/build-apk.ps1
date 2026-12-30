@@ -11,7 +11,7 @@ try {
   Set-Location "$dest\android"
   .\gradlew.bat :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=4 --console=plain
   if ($LASTEXITCODE -ne 0) {throw 'Gradle failed'}
-  Copy-Item -LiteralPath 'app\build\outputs\apk\release\app-release.apk' -Destination "$root\LevelingOffline.apk"
+  Copy-Item -LiteralPath 'app\build\outputs\apk\release\app-release.apk' -Destination "$root\MangaBox.apk"
 } finally {
   Pop-Location
   Remove-Item Env:READER_PASS -ErrorAction SilentlyContinue

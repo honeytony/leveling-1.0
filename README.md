@@ -1,4 +1,4 @@
-# LevelingOffline
+# MangaBox
 
 ## Библиотека манхв
 
@@ -12,18 +12,18 @@
 
 ## Android
 
-1. Передайте LevelingOffline.apk и Leveling.webtoon на телефон с Android 7+ и архитектурой ARM64.
+1. Передайте MangaBox.apk и Leveling.webtoon на телефон с Android 7+ и архитектурой ARM64.
 2. Установите APK и запустите приложение. Если установлена тестовая версия с другой подписью, обновление поверх неё невозможно. Удаление приложения стирает локальные данные.
 3. Нажмите «＋ Импорт» и выберите файл в системном проводнике. Интернет не требуется.
 
 ## GitHub Actions
 
-[Читалка](https://honeytony.github.io/leveling-1.0/) · [Сборки Android и PWA](https://github.com/honeytony/leveling-1.0/actions/workflows/leveling.yml)
+[Читалка](https://honeytony.github.io/manga-box/) · [Сборки Android и PWA](https://github.com/honeytony/manga-box/actions/workflows/leveling.yml)
 
 Общие исходники находятся в main. После push с изменениями кода запускаются две независимые сборки. Обновления только Markdown пропускаются. Для ручной сборки выберите Actions → Leveling → Run workflow → main.
 
 - web и pages собирают dist и публикуют его на GitHub Pages. В Settings → Pages источником должен быть GitHub Actions.
-- android собирает ARM64 без ключа. sign подписывает APK в отдельном окружении android-release, проверяет сертификат и сохраняет результат на 30 дней. Войдите в GitHub, откройте завершённый запуск и скачайте Artifacts → LevelingOffline-ARM64. Распакуйте ZIP и установите LevelingOffline.apk. Служебный unsigned-arm64 для установки не подходит.
+- android собирает ARM64 без ключа. sign подписывает APK в отдельном окружении android-release, проверяет сертификат и сохраняет результат на 30 дней. Войдите в GitHub, откройте завершённый запуск и скачайте Artifacts → MangaBox-ARM64. Распакуйте ZIP и установите MangaBox.apk. Служебный unsigned-arm64 для установки не подходит.
 - Код версии Android в Actions равен номеру запуска плюс 3. Для нового номера нужен новый запуск. Не запускайте повторно старую публикацию после более свежей.
 - Для сборки существующей библиотеки достаточно npm ci и исходников. Файл Leveling.webtoon распространяется отдельно. Для создания нового архива нужны локальные оригиналы.
 
