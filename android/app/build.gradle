@@ -93,7 +93,7 @@ android {
         applicationId 'com.honeytony.MangaReaderOffline'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode (findProperty('readerVersionCode') ?: '3').toInteger()
+        versionCode = (findProperty('readerVersionCode') ?: '3').toInteger()
         versionName "1.1.1"
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
