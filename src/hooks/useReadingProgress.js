@@ -31,9 +31,9 @@ export function useReadingProgress(id) {
     loadProgress();
   }, [loadProgress]);
 
-  const saveProgress = useCallback(async (chapter, imageIndex, fraction=0) => {
+  const saveProgress = useCallback(async (chapter, imageIndex, fraction=0, mode='vertical') => {
     try {
-      const progress = { chapter, imageIndex, fraction };
+      const progress = { chapter, imageIndex, fraction, mode };
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
       setLastRead(progress);
     } catch (error) {

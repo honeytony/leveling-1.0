@@ -81,7 +81,7 @@ export function Shelf({navigation}){
       <p>Оставь приложение открытым</p>
       <button className="stop" onClick={cancelImport}>Остановить импорт</button>
     </section>:ready&&!items.length?<section className="empty">
-      <h1>Первая манхва</h1>
+      <h1>Первая книга</h1>
       <FirstBook/>
       <button className="first-import" onClick={add}>Импорт</button>
       <p>Выбери файл .webtoon на устройстве.<br/>После импорта можно читать без сети.</p>

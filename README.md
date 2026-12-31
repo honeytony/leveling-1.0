@@ -1,13 +1,13 @@
 <img src="docs/readme/banner.png" width="100%" alt="MangaBox">
 
-<h1 align="center">Твоя манхва. Всегда с тобой.</h1>
+<h1 align="center">Манхва, манга и комиксы</h1>
 
 <p align="center">
   <a href="https://honeytony.github.io/manga-box/"><img src="docs/readme/reader.svg" width="220" alt="Открыть MangaBox"></a>
   <a href="https://github.com/honeytony/manga-box/actions/workflows/leveling.yml"><img src="docs/readme/android.svg" width="220" alt="Сборки Android"></a>
 </p>
 
-<p align="center">MangaBox — читалка манхвы для Android, iPhone и браузера.<br>Импортируй файл <code>.webtoon</code> и читай без интернета и регистрации.</p>
+<p align="center">MangaBox — читалка манхвы, манги и комиксов для Android, iPhone и браузера.<br>Импортируй файл <code>.webtoon</code> и читай без интернета и регистрации.</p>
 
 <p align="center">
   <a href="docs/readme/shelf.png"><img src="docs/readme/shelf.png" width="31%" alt="Библиотека с поиском, прогрессом чтения и обложками серий"></a>
@@ -40,6 +40,8 @@
 ### 02 / Добавь серию
 
 Нажми **«Импорт»** и выбери файл `.webtoon` без распаковки. Оставь читалку открытой до завершения импорта. После этого главы можно читать без сети.
+
+Внизу читалки нажми **«Лента»** и выбери режим для книги. В режиме **«Манга»** листай справа налево, в режиме **«Комикс»** — слева направо. Нажимай на края страницы, смахивай её или используй стрелки клавиатуры в браузере. Нажми на центр страницы или **«＋»**, чтобы увеличить изображение. Перетаскивай увеличенную страницу для просмотра деталей. Кнопка **«−»** вернёт страницу целиком.
 
 ### 03 / Читай
 

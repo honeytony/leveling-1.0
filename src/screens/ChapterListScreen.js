@@ -27,7 +27,11 @@ function Action({title,onPress,icon='next'}){
     <Text style={s.actionTitle}>{title}</Text><Icon name={icon} size={21}/>
   </Button>;
 }
-function progressOf({chapter,imageIndex,fraction=0}){
+function progressOf({chapter,imageIndex,fraction=0,mode}){
+  if(mode==='rtl'||mode==='ltr'){
+    const count=getChapterImages(chapter).length;
+    return count?Math.min(100,Math.round(100*(imageIndex+1)/count)):0;
+  }
   const heights=getChapterImages(chapter).map(p=>p.height/p.width);
   const total=heights.reduce((a,b)=>a+b,0);
   const offset=heights.slice(0,imageIndex).reduce((a,b)=>a+b,0)+(heights[imageIndex]||0)*fraction;

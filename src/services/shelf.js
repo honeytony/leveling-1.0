@@ -47,7 +47,7 @@ async function cleanup(key){
 }
 export async function openBook(book){
   const text=await readMeta(book.key);
-  if(!text)throw Error('Повторите импорт этой манхвы');
+  if(!text)throw Error('Повторите импорт этой книги');
   const catalog={};
   for(const page of JSON.parse(text))(catalog[page.chapter]??=[]).push(page);
   return catalog;

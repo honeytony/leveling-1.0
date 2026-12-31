@@ -33,7 +33,7 @@ export function Shelf({navigation}){
     <FlatList data={items} keyExtractor={b=>b.key||'legacy'} contentContainerStyle={{paddingBottom:32}}
       ListEmptyComponent={ready?<View style={{paddingTop:44}}>
         <Image source={require('../../assets/quiet-spread.webp')} style={{width:'100%',aspectRatio:1.62,borderRadius:12,marginBottom:24}} contentFit="contain"/>
-        <Text style={s.title}>Начните с первой манхвы</Text>
+        <Text style={s.title}>Добавьте первую книгу</Text>
         <Text style={s.copy}>Нажмите «Импорт» и выберите файл .webtoon. Обложка и главы сохранятся на устройстве для чтения без интернета.</Text>
       </View>:<ActivityIndicator color="#b7d4c5"/>}
       renderItem={({item})=><Pressable accessibilityRole="button" onPress={()=>open(item)} style={s.row}>
