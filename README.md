@@ -5,6 +5,8 @@
 <p align="center">
   <a href="https://honeytony.github.io/manga-box/"><img src="docs/readme/reader.svg" width="220" alt="Открыть MangaBox"></a>
   <a href="https://github.com/honeytony/manga-box/actions/workflows/leveling.yml"><img src="docs/readme/android.svg" width="220" alt="Сборки Android"></a>
+  <br>
+  <a href="https://github.com/honeytony/manga-box/releases">Все релизы MangaBox на GitHub</a>
 </p>
 
 <p align="center">MangaBox — читалка манхвы, манги и комиксов для Android, iPhone и браузера.<br>Импортируй файл <code>.webtoon</code> и читай без интернета и регистрации.</p>
