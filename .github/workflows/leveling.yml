@@ -1,4 +1,4 @@
-name: Leveling
+name: MangaBox
 on:
   push:
     branches: [main]
@@ -105,12 +105,12 @@ jobs:
           export READER_PASS="$(printf %s "$READER_PASS" | tr -d '\r\n')"
           signer="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           "$signer" sign --ks "$key" --ks-key-alias reader --ks-pass env:READER_PASS \
-            --key-pass env:READER_PASS --out LevelingOffline.apk app-release-unsigned.apk
-          "$signer" verify --print-certs LevelingOffline.apk | grep -F '89e1b9751cd3ccab627ac6dc6e4bd8d9dc18e872e086dde924aa87534cbf52f6'
+            --key-pass env:READER_PASS --out MangaBox.apk app-release-unsigned.apk
+          "$signer" verify --print-certs MangaBox.apk | grep -F '89e1b9751cd3ccab627ac6dc6e4bd8d9dc18e872e086dde924aa87534cbf52f6'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: LevelingOffline-ARM64
-          path: LevelingOffline.apk
+          name: MangaBox-ARM64
+          path: MangaBox.apk
           if-no-files-found: error
           retention-days: 30
 
