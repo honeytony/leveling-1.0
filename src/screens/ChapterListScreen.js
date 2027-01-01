@@ -13,6 +13,7 @@ import {getAllChapters,chapterSize,megabytes,getChapterImages} from '../utils/as
 const chapters=getAllChapters();
 const web=Platform.OS==='web';
 const StartupSwitch=web?require('./StartupSwitch.web').default:null;
+const ShareBook=web?require('./ShareBook.web').default:null;
 const colors=web?{bg:'#000000',text:'#fafafa',gray:'#a4a4ab',accent:'#ff5948',line:'#292930'}:{bg:'#000000',text:'#f6f5ff',gray:'#abaaba',accent:'#baa3ff',line:'#292930'};
 const icons={
   settings:require('../../assets/settings.png'),sort:require('../../assets/sort.png'),
@@ -89,6 +90,7 @@ export default function ChapterListScreen({navigation}){
       settings?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:20,paddingBottom:50}}>
         <Text style={s.title}>Настройки</Text>
         {actionImport}
+        {web&&d.saved.length===chapters.length&&<div className="library" style={{height:'auto'}}><ShareBook/></div>}
         {d.saved.length>0 && <Button style={s.option} onPress={()=>{toggle();setManage(true)}}>
           <Text style={s.text}>Управлять загрузками</Text><Icon name="chev"/>
         </Button>}

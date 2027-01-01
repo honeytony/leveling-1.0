@@ -1,13 +1,18 @@
 .library .first-use {max-width:520px}
-.first-use header {margin-bottom:clamp(16px,5svh,54px)}
-.first-use .empty {text-align:center}
-.first-use .empty p {margin:18px 0 0;font-size:15px}
+.first-use .empty {
+  display:flex;flex-direction:column;text-align:center;
+  min-height:min(81svh,760px);
+}
+.first-use .empty h1 {font-size:26px}
+.first-use .network {justify-content:center;gap:10px;border:0;margin-top:12px;color:#aaa}
+.first-use .empty p {margin:18px auto 32px;font-size:15px}
 .first-use .first-import {
-  width:min(82%,280px);
-  min-height:50px;
-  border-radius:16px;
-  background:#b7d4c5;
-  color:#1b3028;
+  width:100%;
+  margin-top:auto;
+  min-height:54px;
+  border-radius:14px;
+  background:var(--accent);
+  color:#101010;
   font-size:16px;
   font-weight:650;
 }
@@ -15,20 +20,19 @@
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:clamp(24px,6svh,58px) 0 clamp(36px,8svh,78px);
+  padding:clamp(32px,14svh,132px) 0 clamp(40px,9svh,84px);
   perspective:1500px;
   perspective-origin:50% 43%;
-  background:radial-gradient(ellipse at 50% 48%,#a6cbb51a,transparent 68%);
+  background:radial-gradient(ellipse at 50% 48%,#ffffff0a,transparent 68%);
   pointer-events:none;
 }
 .first-book {
-  width:min(92%,48svh,408px);
+  width:min(86%,44svh,360px);
   aspect-ratio:1.62;
   perspective:1200px;
   transform:rotateX(10deg) rotateZ(-2deg);
 }
 @media (max-height:620px) {
-  .first-use header {margin-bottom:16px}
   .first-art {padding:24px 0 36px}
   .first-use .network {margin-top:20px}
 }
@@ -40,7 +44,7 @@
   border-radius:2px 6px 6px 2px;
 }
 .first-book .right-page,.first-book .front-cover span,.first-book .front-cover div {
-  box-shadow:0 2px #b9b2a6,0 4px #ebe6dc,0 6px #756e66,0 9px #607d70,0 20px 26px #0006;
+  box-shadow:0 2px #b9b2a6,0 4px #ebe6dc,0 6px #756e66,0 9px #526bb0,0 20px 26px #0006;
 }
 .first-book .right-page,.first-book .front-cover span {
   background:linear-gradient(90deg,#19131977,transparent 15%,#ffffff12 95%,#17121322),
@@ -57,10 +61,10 @@
   border-radius:inherit;
 }
 .first-book .front-cover div {
-  background:linear-gradient(90deg,#25332e,#59665f 5%,#26352f 8%,#3c5148 30%,#30443b);
+  background:linear-gradient(90deg,#111c39,#5269a2 5%,#162548 8%,#2c4480 30%,#1e3263);
   display:grid;
   place-items:center;
-  border:1px solid #39383c;
+  border:1px solid #344b85;
 }
 .first-book .front-cover svg {width:83%;margin-left:4%}
 .first-book .front-cover span {

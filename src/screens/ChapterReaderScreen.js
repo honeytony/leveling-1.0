@@ -37,15 +37,28 @@ const modes = [
   {id:'ltr', label:'Комикс', detail:'Слева направо'},
 ];
 
-function ModePicker({mode,select,close,bottom}){
+function ModePicker({mode,select,close,inset}){
   return <View style={StyleSheet.absoluteFill}>
-    <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityLabel="Закрыть выбор режима"/>
-    <View style={[styles.menu,{bottom}]}>
+    <Pressable style={[StyleSheet.absoluteFill,web&&{backgroundColor:'#0007'}]} onPress={close} accessibilityLabel="Закрыть выбор режима"/>
+    <View style={web?[styles.sheet,{paddingBottom:inset+16}]:[styles.menu,{bottom:inset+48}]}>
+      {web&&<>
+        <View style={styles.handle}/>
+        <View style={styles.sheetHeading}>
+          <Text style={styles.label}>Режим чтения</Text>
+          <Control label="Закрыть" onPress={close}>×</Control>
+        </View>
+      </>}
       {modes.map(item=><Pressable key={item.id} accessibilityRole="button"
-        accessibilityState={{selected:mode===item.id}} onPress={()=>select(item.id)} style={styles.option}>
+        accessibilityState={{selected:mode===item.id}} onPress={()=>select(item.id)} style={[styles.option,web&&styles.sheetOption,web&&mode===item.id&&styles.selected]}>
+        {web?<View style={{flex:1,gap:4}}>
+          <Text style={[styles.label,mode===item.id&&styles.selectedMark]}>{item.label}</Text>
+          <Text style={styles.subtitle}>{item.detail}</Text>
+        </View>:<>
         <Text style={styles.label}>{item.label}</Text>
         <Text style={styles.detail}>{item.detail}</Text>
-        <Text style={styles.accent}>{mode===item.id?'✓':''}</Text>
+        </>}
+        {web?<Text style={mode===item.id?styles.selectedMark:styles.subtitle}>{mode===item.id?'◉':'○'}</Text>:
+          <Text style={styles.accent}>{mode===item.id?'✓':''}</Text>}
       </Pressable>)}
     </View>
   </View>;
@@ -275,15 +288,15 @@ function Reader({chapter,params,progress,navigation,fromEnd,changeChapter}){
       toggleZoom={toggleZoom} turn={turn} rtl={rtl}/>:
       <Strip key={width} pages={pages} width={width} position={position} update={update} advance={advance} next={next}/>}
     <View style={styles.track}>
-      <View style={{width:percent+'%',height:2,backgroundColor:web?'#ff533f':'#b7a0ff'}}/>
+      <View style={{width:percent+'%',height:2,backgroundColor:web?'#ff594d':'#b7a0ff'}}/>
     </View>
     <View style={styles.toolbar}>
       <TouchableOpacity accessibilityRole="button" accessibilityLabel="Список глав"
         onPress={()=>navigation.goBack()} style={styles.chapter}>
         <View style={{gap:4}}>
           {[0,1,2].map(i=><View key={i} style={{flexDirection:'row',alignItems:'center',gap:3}}>
-            <View style={{width:3,height:3,borderRadius:2,backgroundColor:'#baa3ff'}}/>
-            <View style={{width:13,height:2,borderRadius:1,backgroundColor:'#baa3ff'}}/>
+            <View style={{width:3,height:3,borderRadius:2,backgroundColor:web?'#fafafa':'#baa3ff'}}/>
+            <View style={{width:13,height:2,borderRadius:1,backgroundColor:web?'#fafafa':'#baa3ff'}}/>
           </View>)}
         </View>
         <Text numberOfLines={1} style={styles.chapterText}>Глава {chapter}</Text>
@@ -300,7 +313,7 @@ function Reader({chapter,params,progress,navigation,fromEnd,changeChapter}){
       <Control label="Режим чтения" onPress={()=>setMenu(!menu)}>{modes.find(m=>m.id===mode).label} ▴</Control>
       {!paged&&<Text style={styles.counter}>{percent}%</Text>}
     </View>
-    {menu&&<ModePicker mode={mode} select={select} close={()=>setMenu(false)} bottom={insets.bottom+48}/>}
+    {menu&&<ModePicker mode={mode} select={select} close={()=>setMenu(false)} inset={insets.bottom}/>}
   </View>;
 }
 
@@ -308,12 +321,20 @@ const styles=StyleSheet.create({
   screen:{flex:1,backgroundColor:'black'},
   page:{flex:1,justifyContent:'center'},
   track:{height:2,backgroundColor:'#34343b'},
-  toolbar:{flexDirection:'row',alignItems:'center',paddingHorizontal:10},
+  toolbar:{backgroundColor:web?'#101010':'black',flexDirection:'row',alignItems:'center',paddingHorizontal:10},
   chapter:{flex:1,flexDirection:'row',alignItems:'center',gap:8,minHeight:44},
   chapterText:{color:'#f6f5ff',fontSize:14,fontWeight:'600'},
   title:{flex:1,color:'#aaaab1',fontSize:13},
   control:{minWidth:40,minHeight:44,alignItems:'center',justifyContent:'center',paddingHorizontal:4},
-  accent:{color:'#baa3ff',fontSize:15,fontWeight:'600'},
+  accent:{color:web?'#fafafa':'#baa3ff',fontSize:15,fontWeight:'600'},
+  sheet:{position:'absolute',bottom:0,alignSelf:'center',width:'100%',maxWidth:560,
+    backgroundColor:'#101010',paddingHorizontal:16,borderTopLeftRadius:24,borderTopRightRadius:24},
+  handle:{alignSelf:'center',width:44,height:4,borderRadius:2,backgroundColor:'#555',marginTop:10},
+  sheetHeading:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',minHeight:60},
+  sheetOption:{padding:14,borderRadius:14,minHeight:72},
+  selected:{backgroundColor:'#222'},
+  subtitle:{color:'#aaa',fontSize:14},
+  selectedMark:{color:"#ff594d",fontSize:16},
   counter:{color:'#f6f5ff',fontSize:14,fontVariant:['tabular-nums']},
   menu:{position:'absolute',right:10,width:280,maxWidth:'94%',paddingHorizontal:16,borderRadius:14,
     backgroundColor:'#1c1c21',borderColor:'#34343b',borderWidth:1},

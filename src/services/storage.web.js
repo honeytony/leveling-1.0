@@ -36,9 +36,13 @@ export async function present(page){
   const [size]=await transaction(['sizes'],'readonly',s=>[s.get(page.path)]);
   return size===page.size;
 }
-export async function localPage(page){
+export async function pageBytes(page){
   const [bytes]=await transaction(['pages'],'readonly',s=>[s.get(page.path)]);
   if(bytes?.byteLength!==page.size) throw Error('Копия удалена');
+  return bytes;
+}
+export async function localPage(page){
+  const bytes=await pageBytes(page);
   return URL.createObjectURL(new Blob([bytes],{type:page.path.endsWith('.gif')?'image/gif':page.path.endsWith('.jpg')?'image/jpeg':'image/webp'}));
 }
 export async function savePage(page,url){

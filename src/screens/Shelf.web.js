@@ -8,6 +8,7 @@ import {coverUri} from '../services/shelf';
 import {Wordmark} from './SplashScreen.web';
 import {getPreference} from './preferences';
 import StartupSwitch from './StartupSwitch.web';
+import ShareBook from './ShareBook.web';
 import './shelf.css';
 import './firstBook.css';
 
@@ -67,42 +68,41 @@ export function Shelf({navigation}){
   const busy=pct!==null;
   const first=ready&&!busy&&!items.length;
   return <main className="library"><div className={first?"wrap first-use":"wrap"}>
-    <header><Wordmark/>
-      {!busy&&ready&&!first&&<button className="add" onClick={add}><span>+</span> Импорт</button>}
-    </header>
-    {(busy||!!items.length)&&<h1>Библиотека</h1>}
+    {!first&&<header><h1>{busy?'Импорт':'Библиотека'}</h1>
+      {!busy&&ready&&<button className="add" onClick={add}><span>+</span> Импорт</button>}
+    </header>}
     {error&&<p role="alert">{error}</p>}
     {!ready&&!error&&<p>Загрузка…</p>}
     {busy?<section className="intro importing">
       {preview&&<Volume item={preview}/>}
       <h2>{preview?.title||'Добавление серии'}</h2>
-      <p role="status">Импорт файла · {pct}%</p>
+      <p role="status">Добавляем в библиотеку <span>{pct}%</span></p>
       <progress aria-label="Импорт" value={pct} max="100"/>
-      <p>Оставь приложение открытым</p>
+      <p>Оставьте приложение открытым</p>
       <button className="stop" onClick={cancelImport}>Остановить импорт</button>
     </section>:ready&&!items.length?<section className="empty">
-      <h1>Первая книга</h1>
       <FirstBook/>
-      <button className="first-import" onClick={add}>Импорт</button>
+      <h1>Первая манхва</h1>
       <p>Выбери файл .webtoon на устройстве.<br/>После импорта можно читать без сети.</p>
+      <button className="first-import" onClick={add}>Выбрать файл</button>
     </section>:!!items.length&&<>
       <input type="search" aria-label="Поиск по названию" placeholder="Поиск по названию" value={query} onChange={e=>search(e.target.value)}/>
       {last&&!term&&<>
-        <h2>Продолжить</h2>
         <button className="recent" onClick={()=>open(last,recent.chapter)}>
           <Volume item={last}/><span><b>{last.title}</b>
           <small>Глава {recent.chapter}<span>{recent.percent}%</span></small>
-          <progress aria-label="Прогресс главы" value={recent.percent} max="100"/></span>
+          <progress aria-label="Прогресс главы" value={recent.percent} max="100"/>
+          <span className="pill">Продолжить</span></span>
         </button>
       </>}
-      <h2>На устройстве <span>{count(filtered.length,['серия','серии','серий'])}</span></h2>
+      <h2>На устройстве</h2>
       <div className="shelves">{filtered.map(item=>
         <button key={item.key||'legacy'} onClick={()=>open(item)}>
           <Volume item={item}/><b>{item.title}</b><small>{chaptersLabel(item.count)}</small>
         </button>)}</div>
       {!filtered.length&&<p>Ничего не найдено</p>}
     </>}
-    {!busy&&!items.some(i=>!i.id)&&ready&&<button className="network" onClick={()=>open(original)}>Сетевая библиотека Leveling <span>›</span></button>}
+    {!busy&&!items.some(i=>!i.id)&&ready&&<button className="network" onClick={()=>open(original)}>Сетевая библиотека Leveling <span>↗</span></button>}
   </div></main>;
 }
 
@@ -117,9 +117,10 @@ export function Book({navigation,route}){
   return <main className="library details"><div className="wrap">
     <button className="back" onClick={()=>navigation.goBack()}>‹　Библиотека</button>
     <FlatList data={chapters} keyExtractor={String} ListHeaderComponent={<section className="intro">
-      <Volume item={item}/><h1>{item.title}</h1>
-      <small>{chaptersLabel(chapters.length)} · На устройстве</small>
+      <div className="book-heading"><Volume item={item}/><div><h1>{item.title}</h1>
+      <small>{chaptersLabel(chapters.length)} · На устройстве</small></div></div>
       <button className="pill" disabled={!ready} onClick={()=>read(start)}>{resume?'Продолжить':'Читать'} · Глава {start}</button>
+      <ShareBook item={item}/>
       <p>{item.description}</p>
       <StartupSwitch id={item.id}/>
       <h2>Главы</h2>
