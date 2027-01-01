@@ -9,13 +9,13 @@
   width: min(62vw, 115vh, 600px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mb-intro svg { animation: mb-exit 180ms 820ms ease-in forwards }
+  .mb-intro svg { animation: mb-exit 100ms 350ms ease-in forwards }
   .mb-intro .mb-manga, .mb-intro .mb-box {
     transform-box: fill-box;
     transform-origin: center;
-    animation: mb-pop 520ms cubic-bezier(.2,.8,.25,1) both;
+    animation: mb-pop 280ms cubic-bezier(.2,.8,.25,1) both;
   }
-  .mb-intro .mb-box { animation-delay: 90ms }
+  .mb-intro .mb-box { animation-delay: 50ms }
 }
 @keyframes mb-pop {
   0% { opacity: 0; transform: translateY(16px) scale(.84) }

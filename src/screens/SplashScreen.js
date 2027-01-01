@@ -1,3 +1,4 @@
+import {preloadShelf} from '../hooks/useShelf';
 import React, {useEffect, useRef} from 'react';
 import {AccessibilityInfo, Animated, Easing, View} from 'react-native';
 import {StatusBar} from 'expo-status-bar';
@@ -6,14 +7,15 @@ export default function SplashScreen({navigation}) {
   const scale = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
+    preloadShelf();
     let active = true;
-    const timer = setTimeout(() => navigation.replace('Shelf'), 1000);
+    const timer = setTimeout(() => navigation.replace('Shelf'), 450);
     AccessibilityInfo.isReduceMotionEnabled().then(reduced => {
       if (!active || reduced) return;
       scale.setValue(.88);
       Animated.timing(scale, {
         toValue: 1,
-        duration: 520,
+        duration: 340,
         easing: Easing.out(Easing.back(1.5)),
         useNativeDriver: true,
       }).start();

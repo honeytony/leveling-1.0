@@ -17,88 +17,113 @@
   font-weight:650;
 }
 .first-art {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:clamp(32px,14svh,132px) 0 clamp(40px,9svh,84px);
-  perspective:1500px;
-  perspective-origin:50% 43%;
-  background:radial-gradient(ellipse at 50% 48%,#ffffff0a,transparent 68%);
-  pointer-events:none;
-}
-.first-book {
-  width:min(86%,44svh,360px);
-  aspect-ratio:1.62;
-  perspective:1200px;
-  transform:rotateX(10deg) rotateZ(-2deg);
-}
-@media (max-height:620px) {
-  .first-art {padding:24px 0 36px}
-  .first-use .network {margin-top:20px}
-}
-.first-book .leaf {
-  position:absolute;
-  inset:0 0 0 50%;
-  transform-origin:left center;
-  transform-style:preserve-3d;
-  border-radius:2px 6px 6px 2px;
-}
-.first-book .right-page,.first-book .front-cover span,.first-book .front-cover div {
-  box-shadow:0 2px #b9b2a6,0 4px #ebe6dc,0 6px #756e66,0 9px #526bb0,0 20px 26px #0006;
-}
-.first-book .right-page,.first-book .front-cover span {
-  background:linear-gradient(90deg,#19131977,transparent 15%,#ffffff12 95%,#17121322),
-    var(--art) right center / 200% 100% no-repeat,#fff9ed;
-  border:1px solid #eeeae0;
-}
-.first-book .right-page {transform:rotateY(0deg)}
-.first-book .front-cover {z-index:1;transform:rotateY(-176deg)}
-.first-book .front-cover > * {
-  position:absolute;
-  inset:0;
-  -webkit-backface-visibility:hidden;
-  backface-visibility:hidden;
-  border-radius:inherit;
-}
-.first-book .front-cover div {
-  background:linear-gradient(90deg,#111c39,#5269a2 5%,#162548 8%,#2c4480 30%,#1e3263);
   display:grid;
   place-items:center;
-  border:1px solid #344b85;
+  padding:clamp(24px,8svh,80px) 0 clamp(32px,6svh,64px);
+  perspective:900px;
+  background:radial-gradient(ellipse closest-side,#ffffff14,transparent);
 }
-.first-book .front-cover svg {width:83%;margin-left:4%}
-.first-book .front-cover span {
-  transform:rotateY(180deg);
-  background-position:center,left center;
-  border-radius:6px 2px 2px 6px;
+.book-handle {
+  width:min(60vw,28svh,248px);
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:grab;
+  transform-style:preserve-3d;
 }
-/* The inside of the cover is the left page. Keep both faces on one hinge. */
-.first-book .front-cover div {transform:translateZ(1px)}
-.first-book .front-cover span {
-  background-image:linear-gradient(270deg,#19131966,transparent 15%),var(--art);
+.book-handle:active {cursor:grabbing}
+.book-turn {
+  display:grid;
+  place-items:center;
+  transform-style:preserve-3d;
+  pointer-events:none;
 }
-.first-book .right-page::after {
+.library .first-use .importing {padding-top:0}
+.library .importing [role=status] {margin-top:24px}
+.first-book {
+  position:relative;
+  width:min(54vw,24svh,214px);
+  aspect-ratio:2/3;
+  --depth:min(9vw,4svh,36px);
+  transform-style:preserve-3d;
+  transform-origin:center center calc(var(--depth) * -.5);
+  transform:rotateZ(-6deg) rotateX(calc(18deg + var(--pitch))) rotateY(calc(30deg + var(--yaw)));
+}
+.first-book > div {position:absolute;inset:0}
+.book-back,.book-face {
+  border-radius:3px 6px 6px 3px;
+  background:#555;
+}
+.book-back {
+  transform:translateZ(calc(-1 * var(--depth)));
+  box-shadow:0 28px 34px #000a;
+}
+.first-book .book-spine {
+  width:var(--depth);
+  transform-origin:left;
+  transform:rotateY(90deg);
+  background:linear-gradient(90deg,#555,#888 45%,#666);
+  border-radius:3px;
+}
+.first-book .book-pages {
+  top:100%;
+  left:0;
+  right:0;
+  height:var(--depth);
+  transform-origin:top;
+  transform:rotateX(-90deg);
+  background:linear-gradient(90deg,#494949 0.5%,#0003 6%,transparent 30%),
+    repeating-linear-gradient(#dedbd5 0 2px,#aaa8a3 2px 3px);
+  border-block:3px solid #626262;
+}
+.first-book .book-top {
+  top:0;
+}
+.first-book .book-edge {
+  left:100%;
+  width:var(--depth);
+  transform-origin:left;
+  transform:rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#dedbd5 0 2px,#aaa8a3 2px 3px);
+  border-inline:3px solid #626262;
+}
+.book-face {
+  overflow:hidden;
+  background:linear-gradient(125deg,#bcbcbc,#929292 55%,#787878);
+}
+.book-face img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  clip-path:inset(var(--remaining) 0 0);
+}
+.ink-edge {
+  position:absolute;
+  top:var(--remaining);
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,#ff905d,#fff9cc,#ff905d);
+  box-shadow:0 0 10px 3px #ff7945,0 -6px 24px #ffb061;
+}
+.book-face::after {
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,#271b15aa,transparent);
-  opacity:0;
+  background:linear-gradient(90deg,#0007,#fff3 3%,#0005 7%,#0006 8%,#fff2 9%,transparent 12%),linear-gradient(135deg,#fff1,transparent 48%);
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #fff2;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .first-book {
-    --open:1.55s .22s backwards;
-    animation:book-center var(--open) cubic-bezier(.68,0,.48,1);
-  }
-  .first-book .front-cover {animation:book-open var(--open) cubic-bezier(.42,0,.38,1)}
-  .first-book .right-page::after {animation:page-shadow var(--open) ease-in-out}
-  .first-use .empty h1 {animation:lift-in .38s ease-out both}
+  .first-book {animation:book-arrive .42s cubic-bezier(.2,.8,.25,1) backwards,book-drift 5s .42s ease-in-out infinite}
+  .book-face img {transition:clip-path .32s ease-out}
+  .ink-edge {transition:top .32s ease-out}
   .first-use .first-import {animation:lift-in .45s .18s ease-out both}
-  .first-use .empty p {animation:lift-in .45s .26s ease-out both}
 }
-/* Keep the spine moving on one curve as the cover passes vertical. */
-@keyframes book-center {
-  from {transform:translateX(-25%) rotateX(10deg) rotateZ(-2deg)}
-  to {transform:translateX(0) rotateX(10deg) rotateZ(-2deg)}
+@keyframes book-arrive {
+  from {transform:translateY(12px) rotateZ(-9deg) rotateX(calc(22deg + var(--pitch))) rotateY(calc(48deg + var(--yaw))) scale(.94)}
 }
-@keyframes book-open {from {transform:rotateY(0deg)} to {transform:rotateY(-176deg)}}
-@keyframes page-shadow {0%,25% {opacity:1} 100% {opacity:0}}
+@keyframes book-drift {
+  50% {transform:translateY(-7px) rotateZ(-3deg) rotateX(calc(12deg + var(--pitch))) rotateY(calc(19deg + var(--yaw)))}
+}

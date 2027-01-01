@@ -80,7 +80,7 @@ export async function importFile(progress,preview){
       if(batch.length) await writeBatch(batch);
       batch=[];total=0;
     }
-    if(i%32===0) progress(Math.floor(100*i/pages.length));
+    if(i%32===0 || pages.length<100) progress(Math.floor(100*(i+1)/pages.length));
   }
   progress(100);
   return legacy?true:manifest;

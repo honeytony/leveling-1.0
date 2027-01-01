@@ -128,6 +128,9 @@ class LibraryImport(private val ctx: ReactApplicationContext) : ReactContextBase
         require(path.startsWith(prefix) && path.removePrefix(prefix).matches(Regex("[0-9a-f]{8}[.]jpg")))
         require(p.getLong("size") in 1L..16777216L && p.getInt("width") in 1..8192 && p.getInt("height") in 1..3000)
       }
+      val cover = manifest.getString("cover")
+      require(cover.length <= 500000 && cover.startsWith("/9j/"))
+      ctx.getJSModule(RCTDeviceEventEmitter::class.java).emit("libraryCover", cover)
       list
     }
     var need = 0L
@@ -163,7 +166,7 @@ class LibraryImport(private val ctx: ReactApplicationContext) : ReactContextBase
           check(tmp.length() == size && tmp.renameTo(file)) { "Ошибка сохранения страницы" }
         } finally { tmp.delete() }
       }
-      if (i % 32 == 0 || i+1 == pages.length()) {
+      if (pages.length() < 100 || i % 32 == 0 || i+1 == pages.length()) {
         ctx.getJSModule(RCTDeviceEventEmitter::class.java)
           .emit("libraryProgress", (i+1)*100/pages.length())
       }

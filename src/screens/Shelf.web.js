@@ -2,10 +2,11 @@ import React,{useRef,useCallback,useEffect,useState} from 'react';
 import {Asset} from 'expo-asset';
 import {FlatList} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
+import {useBookRotation} from '../hooks/useBookRotation';
 import {useShelf,original} from '../hooks/useShelf';
 import {useReadingProgress} from '../hooks/useReadingProgress';
 import {coverUri} from '../services/shelf';
-import {Wordmark} from './SplashScreen.web';
+
 import {getPreference} from './preferences';
 import StartupSwitch from './StartupSwitch.web';
 import ShareBook from './ShareBook.web';
@@ -14,13 +15,33 @@ import './firstBook.css';
 
 const night=Asset.fromModule(require('../../assets/night.webp')).uri;
 
-const firstSpread=new URL(Asset.fromModule(require('../../assets/quiet-spread.webp')).uri,document.baseURI).href;
-
-function FirstBook(){
+function FirstBook({pct,preview}){
+  const src=preview?.cover?'data:image/jpeg;base64,'+preview.cover:night;
+  const rotation=useBookRotation();
   return <div className="first-art" aria-hidden="true">
-    <div className="first-book" style={{'--art':'url('+firstSpread+')'}}>
-      <div className="leaf right-page"/>
-      <div className="leaf front-cover"><div><Wordmark/></div><span/></div>
+    <div className="book-handle"
+      onPointerDown={e=>{
+        if(!e.isPrimary||e.button!==0)return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        rotation.begin(e.clientX,e.clientY);
+      }}
+      onPointerMove={e=>{
+        if(e.isPrimary&&e.currentTarget.hasPointerCapture(e.pointerId))rotation.move(e.clientX,e.clientY);
+      }}
+      onLostPointerCapture={e=>{if(e.isPrimary)rotation.release()}}>
+    <div className="book-turn" style={{'--pitch':rotation.pitch+'deg','--yaw':rotation.yaw+'deg'}}>
+    <div className="first-book" style={{'--remaining':(100-(pct??0))+'%'}}>
+      <div className="book-back"/>
+      <div className="book-spine"/>
+      <div className="book-pages"/>
+      <div className="book-pages book-top"/>
+      <div className="book-edge"/>
+      <div className="book-face">
+        {pct!==null&&<img src={src} alt=""/>}
+        {pct>0&&pct<100&&<div className="ink-edge"/>}
+      </div>
+    </div>
+    </div>
     </div>
   </div>;
 }
@@ -66,25 +87,26 @@ export function Shelf({navigation}){
   const filtered=items.filter(i=>i.title.toLowerCase().includes(term));
   const last=recent&&items.find(i=>(i.id||null)===recent.id);
   const busy=pct!==null;
-  const first=ready&&!busy&&!items.length;
+  const first=ready&&!items.length;
   return <main className="library"><div className={first?"wrap first-use":"wrap"}>
     {!first&&<header><h1>{busy?'Импорт':'Библиотека'}</h1>
       {!busy&&ready&&<button className="add" onClick={add}><span>+</span> Импорт</button>}
     </header>}
     {error&&<p role="alert">{error}</p>}
     {!ready&&!error&&<p>Загрузка…</p>}
-    {busy?<section className="intro importing">
-      {preview&&<Volume item={preview}/>}
+    {busy||first?<section className={busy?"intro importing":"empty"}>
+      <FirstBook pct={pct} preview={preview}/>
+      {busy?<>
       <h2>{preview?.title||'Добавление серии'}</h2>
       <p role="status">Добавляем в библиотеку <span>{pct}%</span></p>
       <progress aria-label="Импорт" value={pct} max="100"/>
       <p>Оставьте приложение открытым</p>
       <button className="stop" onClick={cancelImport}>Остановить импорт</button>
-    </section>:ready&&!items.length?<section className="empty">
-      <FirstBook/>
+    </>:<>
       <h1>Первая манхва</h1>
       <p>Выбери файл .webtoon на устройстве.<br/>После импорта можно читать без сети.</p>
       <button className="first-import" onClick={add}>Выбрать файл</button>
+    </>}
     </section>:!!items.length&&<>
       <input type="search" aria-label="Поиск по названию" placeholder="Поиск по названию" value={query} onChange={e=>search(e.target.value)}/>
       {last&&!term&&<>

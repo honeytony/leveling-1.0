@@ -1,10 +1,12 @@
+import {preloadShelf} from '../hooks/useShelf';
 import React, {useEffect} from 'react';
 import './splash.css';
 
 export default function SplashScreen({navigation}) {
   useEffect(() => {
+    preloadShelf();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = setTimeout(() => navigation.replace('Shelf'), reduced ? 220 : 1000);
+    const timer = setTimeout(() => navigation.replace('Shelf'), reduced ? 220 : 450);
     return () => clearTimeout(timer);
   }, [navigation]);
 
