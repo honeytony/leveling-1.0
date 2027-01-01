@@ -14,10 +14,10 @@ async function build(){
     await sharp(artwork).resize(n,n).removeAlpha().png().toFile('dist'+src);
     icons.push({src:'.'+src,sizes:n+'x'+n,type:'image/png',purpose:'any'});
   }
-  // Keep the letters inside the Android mask safe area.
+  // Keep the artwork inside the Android mask safe area.
   const mask=base+'-maskable.png';
-  await sharp(artwork).resize(460,460).extend({
-    top:26,bottom:26,left:26,right:26,background:'#000000'
+  await sharp(artwork).resize(412,412).extend({
+    top:50,bottom:50,left:50,right:50,extendWith:"copy"
   }).removeAlpha().png().toFile('dist'+mask);
   icons.push({src:'.'+mask,sizes:'512x512',type:'image/png',purpose:'maskable'});
   fs.writeFileSync('dist/manifest.webmanifest',JSON.stringify({

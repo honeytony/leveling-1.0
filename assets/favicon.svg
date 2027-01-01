@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 320 320">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
   <title>MangaBox</title>
-  <rect width="320" height="320" fill="#000"/>
-  <g transform="translate(40 93) scale(1.1)" fill="none" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke="#fffaf3" d="M24 100Q22 22 34 22C46 22 53 60 62 60S79 22 90 22Q102 22 100 100"/>
-    <path stroke="#ff594d" transform="translate(-318 0)" d="M458 99V23C531 13 519 60 458 60C527 55 537 109 458 99Z"/>
-  </g>
+  <rect width="256" height="256" fill="#ff594d"/>
+  <path fill="#fffaf3" d="M120 80Q93 58 43 57Q33 57 33 67V168Q33 178 43 178Q88 179 120 201Z
+    M136 80Q163 58 213 57Q223 57 223 67V168Q223 178 213 178Q168 179 136 201Z"/>
 </svg>
